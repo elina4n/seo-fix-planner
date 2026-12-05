@@ -12,7 +12,9 @@
     <δοκιμή>_summary.csv  ένας χρόνος ανά διόρθωση
 """
 import csv
+import hashlib
 import queue
+import subprocess
 import threading
 import time
 from datetime import datetime
@@ -22,6 +24,7 @@ import checks
 
 ROOT = Path(__file__).resolve().parents[1]
 TIMINGS_DIR = ROOT / "data" / "timings"
+PROTOCOL_FILE = ROOT / "docs" / "protocol.md"
 
 POLL_SECONDS = 15   # κάθε πόσο ελέγχει το site
 CONFIRM = 2         # πόσους συνεχόμενους επιτυχημένους ελέγχους θέλει για "λύθηκε"
@@ -38,6 +41,31 @@ def iso(t):
 def mmss(seconds):
     seconds = int(round(seconds))
     return f"{seconds // 60:02d}:{seconds % 60:02d}"
+
+
+def file_hash(path):
+    """Σύντομο αποτύπωμα ενός αρχείου, για να φαίνεται αν άλλαξε μεταξύ δοκιμών."""
+    try:
+        return hashlib.sha256(Path(path).read_bytes()).hexdigest()[:10]
+    except OSError:
+        return "none"
+
+
+def code_version():
+    """Το commit του κώδικα και αν υπάρχουν αλλαγές που δεν έγιναν commit
+    (μόνο στους φακέλους src και catalog)."""
+    def git(*args):
+        out = subprocess.run(["git", *args], cwd=ROOT, capture_output=True,
+                             text=True, timeout=10)
+        return out.stdout.strip() if out.returncode == 0 else None
+    try:
+        commit = git("rev-parse", "--short", "HEAD")
+        changes = git("status", "--porcelain", "--untracked-files=no", "--", "src", "catalog")
+    except (OSError, subprocess.SubprocessError):
+        return "unknown", "unknown"
+    if commit is None:
+        return "unknown", "unknown"
+    return commit, ("yes" if changes else "no")
 
 
 class Session:
@@ -58,6 +86,7 @@ class Session:
         self.stop_time = None
         self.pauses = []           # [(αρχή, τέλος ή None)]
         self.state = {}            # fix_id -> στοιχεία για την οθόνη
+        self.all_solved_at = None  # η στιγμή που λύθηκε και η τελευταία διόρθωση του πεδίου
 
         for f in self.fixes:
             self.state[f["id"]] = {
@@ -99,9 +128,15 @@ class Session:
     # --- ενέργειες ---
 
     def start(self):
+        commit, dirty = code_version()
+        run_info = (f"code={commit} uncommitted_changes={dirty} "
+                    f"fixes_yaml={file_hash(checks.FIXES_FILE)} "
+                    f"protocol={file_hash(PROTOCOL_FILE)} "
+                    f"scope={','.join(f['id'] for f in self.fixes)}")
         with self.lock:
             self.start_time = now()
             self.log("start", detail=f"site={self.site} clone={self.clone} order={self.order}")
+            self.log("run_info", detail=run_info)
         # αρχικός έλεγχος: τι είναι ήδη λυμένο πριν ξεκινήσεις
         for f in self.fixes:
             passed, total, detail = checks.run_check(self.site, f, self.audit_paths)
@@ -152,7 +187,25 @@ class Session:
                 else:
                     s["streak"] = 0
                     s["first_pass"] = None
+        self._check_all_solved()
         return newly
+
+    def _check_all_solved(self):
+        """Γράφει το γεγονός all_solved μία φορά, όταν κάθε διόρθωση του πεδίου
+        είναι λυμένη (ή ήταν ήδη λυμένη στην αρχή). Η ώρα του γεγονότος είναι η
+        λύση της τελευταίας διόρθωσης, όχι η στιγμή που πατάς Stop."""
+        with self.lock:
+            if self.all_solved_at is not None:
+                return
+            states = list(self.state.values())
+            if not all(s["solved_at"] is not None or s["baseline_ok"] for s in states):
+                return
+            solved_times = [s["solved_at"] for s in states if s["solved_at"] is not None]
+            if not solved_times:
+                return   # όλες ήταν ήδη λυμένες, δεν υπάρχει τι να μετρηθεί
+            self.all_solved_at = max(solved_times)
+            self.log("all_solved", detail=f"net={mmss(self.net(self.all_solved_at))}",
+                     t=self.all_solved_at)
 
     def stop(self):
         with self.lock:
@@ -302,6 +355,11 @@ def run_gui():
                 if kind == "solved":
                     root.bell()
                 refresh_table()
+                if kind == "all_solved":
+                    messagebox.showinfo(
+                        "Όλες οι διορθώσεις λύθηκαν",
+                        f"Καθαρός χρόνος της δοκιμής: {payload}\n\n"
+                        "Κάνε Pause, ξεκίνα το re-audit στο Semrush και μετά πάτα Stop.")
                 if kind == "already":
                     messagebox.showwarning(
                         "Ήδη λυμένα",
@@ -317,9 +375,13 @@ def run_gui():
         already = [fid for fid, s in session.state.items() if s["baseline_ok"]]
         if already:
             updates.put(("already", already))
+        announced = False
         while not worker_stop.is_set():
             for fid in session.poll():
                 updates.put(("solved", fid))
+            if session.all_solved_at is not None and not announced:
+                announced = True
+                updates.put(("all_solved", mmss(session.net(session.all_solved_at))))
             updates.put(("refresh", None))
             worker_stop.wait(POLL_SECONDS)
 

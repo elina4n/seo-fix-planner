@@ -199,9 +199,14 @@ CHECKS = {
 
 # --- κατάλογος και audit -------------------------------------------------------
 
-def load_fixes():
+def load_fixes(include_out_of_scope=False):
+    """Οι διορθώσεις του καταλόγου. Από προεπιλογή μόνο όσες είναι στο πεδίο
+    των δοκιμών (in_scope: true στο fixes.yaml, ή χωρίς το πεδίο)."""
     with open(FIXES_FILE, encoding="utf-8") as f:
-        return yaml.safe_load(f)["fixes"]
+        fixes = yaml.safe_load(f)["fixes"]
+    if include_out_of_scope:
+        return fixes
+    return [fix for fix in fixes if fix.get("in_scope", True)]
 
 
 def load_audit_paths(audit_id=None):
@@ -253,13 +258,15 @@ def main():
     parser = argparse.ArgumentParser(description="Ελέγχει ποιες διορθώσεις φαίνονται λυμένες.")
     parser.add_argument("--site", required=True, help="π.χ. https://clone1.edge.dmsm2026.neuroverse.gr")
     parser.add_argument("--audit-id", help="από ποιο audit να πάρει τα URLs (προεπιλογή: το πιο πρόσφατο)")
+    parser.add_argument("--all", action="store_true",
+                        help="να ελεγχθούν και οι διορθώσεις εκτός πεδίου (in_scope: false)")
     args = parser.parse_args()
 
     audit_paths = load_audit_paths(args.audit_id)
     if not audit_paths:
         print("Προσοχή: δεν βρέθηκε audit στη βάση, οι έλεγχοι με paths_from_issue θα είναι κενοί.\n")
 
-    for fix in load_fixes():
+    for fix in load_fixes(include_out_of_scope=args.all):
         passed, total, detail = run_check(args.site, fix, audit_paths)
         mark = "OK " if is_solved(passed, total) else "-- "
         print(f"{mark} {fix['id']:<28} {passed}/{total}  {detail}")

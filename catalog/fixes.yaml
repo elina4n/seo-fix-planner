@@ -6,6 +6,9 @@
 # reaudit     true αν μετά χρειάζεται νέο crawl
 # confidence  hypothesis όσο δεν έχει δοκιμαστεί, verified μετά
 # check       πώς φαίνεται στο ίδιο το site ότι λύθηκε (το ελέγχει το checks.py)
+# in_scope    true αν η διόρθωση ανήκει στο πεδίο των δοκιμών (βλ. docs/protocol.md).
+#             Όσες έχουν false δεν ελέγχονται ούτε μετράνε στο χρονόμετρο.
+#             Χωρίς το πεδίο θεωρείται true.
 #
 # Η πρώτη εκδοχή καλύπτει μόνο τα προβλήματα του audit της 4/10/2026.
 
@@ -25,6 +28,7 @@ fixes:
     depends_on: []
     reaudit: true
     confidence: hypothesis
+    in_scope: true
     check:
       type: status
       expect: 200
@@ -46,6 +50,7 @@ fixes:
     depends_on: []
     reaudit: false
     confidence: hypothesis
+    in_scope: true
     check:
       type: assets_header
       page: /
@@ -63,6 +68,7 @@ fixes:
     depends_on: []
     reaudit: false
     confidence: hypothesis
+    in_scope: true
     check:
       type: header
       path: /
@@ -80,6 +86,7 @@ fixes:
     depends_on: []
     reaudit: false
     confidence: hypothesis
+    in_scope: true
     check:
       type: meta_description
       path: /
@@ -96,6 +103,7 @@ fixes:
     depends_on: []
     reaudit: false
     confidence: hypothesis
+    in_scope: true
     check:
       type: content
       path: /
@@ -114,6 +122,7 @@ fixes:
     depends_on: []
     reaudit: false
     confidence: hypothesis
+    in_scope: true
     check:
       type: status
       expect: 200
