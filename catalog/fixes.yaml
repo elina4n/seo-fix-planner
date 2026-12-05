@@ -79,7 +79,7 @@ fixes:
   - id: F04_home_meta_description
     name: Meta description στην αρχική
     where: seo_plugin
-    how: Από το πεδίο του SEO plugin για την αρχική σελίδα.
+    how: Από το πεδίο του Yoast SEO για την αρχική σελίδα.
     resolves:
       - "Missing meta description"
     minutes: 5
@@ -91,6 +91,10 @@ fixes:
       type: meta_description
       path: /
     source: "TODO"
+    notes: >
+      Το SEO plugin είναι το Yoast. Στις δοκιμές δεν ενεργοποιώ το llms.txt του
+      Yoast (Settings > Site features), γιατί θα έλυνε την F06 χωρίς να τη
+      μετρήσω (βλ. docs/protocol.md).
 
   - id: F05_home_content
     name: Περισσότερο κείμενο στην αρχική
@@ -103,14 +107,16 @@ fixes:
     depends_on: []
     reaudit: false
     confidence: hypothesis
-    in_scope: true
+    in_scope: false
     check:
       type: content
       path: /
       min_words: 200
       min_text_ratio: 0.10
     source: "TODO"
-    notes: Είναι θέμα περιεχομένου. Να δω αν το κρατάω στο scope.
+    notes: >
+      Εκτός πεδίου των δοκιμών (απόφαση 5/12/2026): είναι γράψιμο περιεχομένου και
+      όχι τεχνική διόρθωση. Μένει στον κατάλογο και αναφέρεται ως περιορισμός.
 
   - id: F06_llms_txt
     name: Αρχείο llms.txt
@@ -122,10 +128,13 @@ fixes:
     depends_on: []
     reaudit: false
     confidence: hypothesis
-    in_scope: true
+    in_scope: false
     check:
       type: status
       expect: 200
       paths: ["/llms.txt"]
     source: "TODO"
-    notes: Προαιρετικό, δεν επηρεάζει το ranking στη Google. Μάλλον εκτός scope.
+    notes: >
+      Εκτός πεδίου των δοκιμών (απόφαση 5/12/2026): προαιρετικό πρότυπο που η
+      Google δεν χρησιμοποιεί. Το Yoast μπορεί να το παράγει αν ενεργοποιηθεί το
+      toggle (Settings > Site features > llms.txt). Δεν το ενεργοποιώ στις δοκιμές.
