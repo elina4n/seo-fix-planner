@@ -1,0 +1,22 @@
+[1mdiff --git a/docs/ideas.md b/docs/ideas.md[m
+[1mindex ff84d39..7152c1e 100644[m
+[1m--- a/docs/ideas.md[m
+[1m+++ b/docs/ideas.md[m
+[36m@@ -123,6 +123,8 @@[m [mAudit σε δημόσια sites και αναπαραγωγή του προφί[m
+ [m
+ ## 10. Δεύτερη φάση: θεωρητική τεκμηρίωση του κανόνα σειράς[m
+ [m
+[32m+[m[32mΕνεργοποιείται αν ο επιβλέπων δεν αποδεχτεί τη σειρά Semrush ως σύγκριση ή αν δεν βρεθεί πηγή για τον κανόνα σειράς[m
+[32m+[m
+ Γράφτηκε 14/12/2026. Σκέψη και όχι απόφαση. Να αξιοποιηθεί σε δεύτερη φάση αν[m
+ το πρώτο πλάνο δεν προχωρήσει. Δεν έχει συζητηθεί με τον επιβλέποντα.[m
+ [m
+[36m@@ -134,7 +136,7 @@[m [mAudit σε δημόσια sites και αναπαραγωγή του προφί[m
+ |---|---|---|[m
+ | Κανόνας βάρους/χρόνου για ανεξάρτητες εργασίες | Smith (1956), Various optimizers for single-stage production, Naval Research Logistics Quarterly 3(1–2):59–66, DOI 10.1002/nav.3800030106 | Η διατύπωση του κανόνα και η προϋπόθεση ότι οι εργασίες είναι ανεξάρτητες |[m
+ | Επικαλύψεις, greedy set cover | Chvátal (1979), A Greedy Heuristic for the Set-Covering Problem, Mathematics of Operations Research 4(3):233–235, DOI 10.1287/moor.4.3.233 | Το όριο: ο λόγος προς το βέλτιστο μεγαλώνει το πολύ λογαριθμικά ως προς το μεγαλύτερο άθροισμα στήλης |[m
+[31m-| Σειρά με σχέσεις προτεραιότητας | Lawler (1978), Annals of Discrete Mathematics 2:75–90, και Sidney (1975), Operations Research 23:283–298 | Ποιες μορφές προτεραιοτήτων λύνονται και ποιες όχι |[m
+[32m+[m[32m| Σειρά με σχέσεις προτεραιότητας | Lawler (1978), Sequencing jobs to minimize total weighted completion time subject to precedence constraints, Annals of Discrete Mathematics 2:75–90, και Sidney (1975), Decomposition algorithms for single-machine sequencing with precedence relations and deferral costs, Operations Research 23:283–298 | Ποιες μορφές προτεραιοτήτων λύνονται και ποιες όχι |[m
+ | Δυσκολία του προβλήματος σε γενική μορφή | Lenstra & Rinnooy Kan (1978), Complexity of scheduling under precedence constraints, Operations Research 26:22–35 | Η διατύπωση του αποτελέσματος NP-πληρότητας |[m
+ [m
+ Αν δεν χρησιμοποιηθούν ή δεν αρκούν:[m

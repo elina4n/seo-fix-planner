@@ -123,6 +123,8 @@ Audit σε δημόσια sites και αναπαραγωγή του προφί�
 
 ## 10. Δεύτερη φάση: θεωρητική τεκμηρίωση του κανόνα σειράς
 
+Ενεργοποιείται αν ο επιβλέπων δεν αποδεχτεί τη σειρά Semrush ως σύγκριση ή αν δεν βρεθεί πηγή για τον κανόνα σειράς
+
 Γράφτηκε 14/12/2026. Σκέψη και όχι απόφαση. Να αξιοποιηθεί σε δεύτερη φάση αν
 το πρώτο πλάνο δεν προχωρήσει. Δεν έχει συζητηθεί με τον επιβλέποντα.
 
@@ -134,7 +136,7 @@ Audit σε δημόσια sites και αναπαραγωγή του προφί�
 |---|---|---|
 | Κανόνας βάρους/χρόνου για ανεξάρτητες εργασίες | Smith (1956), Various optimizers for single-stage production, Naval Research Logistics Quarterly 3(1–2):59–66, DOI 10.1002/nav.3800030106 | Η διατύπωση του κανόνα και η προϋπόθεση ότι οι εργασίες είναι ανεξάρτητες |
 | Επικαλύψεις, greedy set cover | Chvátal (1979), A Greedy Heuristic for the Set-Covering Problem, Mathematics of Operations Research 4(3):233–235, DOI 10.1287/moor.4.3.233 | Το όριο: ο λόγος προς το βέλτιστο μεγαλώνει το πολύ λογαριθμικά ως προς το μεγαλύτερο άθροισμα στήλης |
-| Σειρά με σχέσεις προτεραιότητας | Lawler (1978), Annals of Discrete Mathematics 2:75–90, και Sidney (1975), Operations Research 23:283–298 | Ποιες μορφές προτεραιοτήτων λύνονται και ποιες όχι |
+| Σειρά με σχέσεις προτεραιότητας | Lawler (1978), Sequencing jobs to minimize total weighted completion time subject to precedence constraints, Annals of Discrete Mathematics 2:75–90, και Sidney (1975), Decomposition algorithms for single-machine sequencing with precedence relations and deferral costs, Operations Research 23:283–298 | Ποιες μορφές προτεραιοτήτων λύνονται και ποιες όχι |
 | Δυσκολία του προβλήματος σε γενική μορφή | Lenstra & Rinnooy Kan (1978), Complexity of scheduling under precedence constraints, Operations Research 26:22–35 | Η διατύπωση του αποτελέσματος NP-πληρότητας |
 
 Αν δεν χρησιμοποιηθούν ή δεν αρκούν:
