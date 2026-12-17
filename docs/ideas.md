@@ -117,7 +117,7 @@ Audit σε δημόσια sites και αναπαραγωγή του προφί�
 - Το catalog_check.py δεν ξέρει το in_scope.
 - Το data/timings δεν είναι στο .gitignore. Να αποφασίσω αν θέλω τις μετρήσεις στο GitHub.
 - Όλα τα source στο fixes.yaml είναι "TODO". Chvátal 1979, Smith 1956 και οι πηγές για σχέσεις προτεραιότητας (Lawler 1978, Sidney 1975) έχουν βρεθεί βιβλιογραφικά (14/12) αλλά δεν τα έχω διαβάσει. Λεπτομέρειες στην ενότητα 10.
-- Σελίδες Semrush (ενότητα 10): να ανοίξω τις KB 541 και KB 540 και να κρατήσω αντίγραφα. Να συμπληρωθούν τα ονόματα αρχείων των αντιγράφων για τις KB 542 και KB 114. Να τις προσθέσω στο Other_sources του Excel ως grey literature.
+- Σελίδες Semrush (ενότητα 10): να προστεθούν στο Other_sources του Excel ως grey literature, με ημερομηνία πρόσβασης και σύνδεσμο.
 - Το παράθυρο του all_solved δεν έχει δοκιμαστεί σε πραγματικό τρέξιμο.
 
 
@@ -155,30 +155,32 @@ Audit σε δημόσια sites και αναπαραγωγή του προφί�
 Ενημερώθηκε 17/12/2026. Είναι grey literature και δεν μετράει στο PRISMA. Η σειρά
 αναφοράς είναι ο συγκριτής και δεν χρειάζεται ακαδημαϊκή πηγή. Χρειάζεται
 τεκμηρίωση ότι το ίδιο το εργαλείο την παρουσιάζει έτσι. Οι σελίδες βρέθηκαν
-πρώτα μέσα από αποσπάσματα αναζήτησης (14/12). Ανοίχτηκαν από εμένα οι KB 542
-(14/12) και KB 114 (17/12). Οι KB 541 και KB 540 δεν έχουν ανοιχτεί ακόμα.
+πρώτα μέσα από αποσπάσματα αναζήτησης (14/12). Τις άνοιξα όλες εγώ: το KB 542
+στις 14/12 και τα KB 114, KB 541 και KB 540 στις 17/12.
 
 | Σελίδα | Σύνδεσμος | Τι γράφει | Κατάσταση |
 |---|---|---|---|
 | What Issues Can Site Audit Identify? (KB 542) | https://www.semrush.com/knowledge-base/ko/articles/18179422-what-issues-can-site-audit-identify (ο σύνδεσμος που άνοιξα. Το κείμενο είναι αγγλικό. Παλιότερη διεύθυνση: https://www.semrush.com/kb/542-site-audit-issues-list) | «The order of priority is Errors (most harmful to a website) - Warnings (harmful) - Notices (least harmful)», στην ενότητα «Full List of Issues Site Audit Can Identify» | Επιβεβαιώθηκε 14/12/2026 (στιγμιότυπο) |
-| How is Site Health Score calculated? (KB 114) | https://www.semrush.com/kb/114-total-score | Το σκορ βασίζεται στο πλήθος errors και warnings. Τα errors έχουν μεγαλύτερο βάρος από τα warnings και τα notices και προτείνεται να διορθώνονται πρώτα. Η διόρθωση όλων των issues ενός check μετράει περισσότερο από τη διόρθωση δύο errors από δύο διαφορετικά checks. Το σκορ δεν εξαρτάται από το πλήθος των σελίδων που σαρώθηκαν. Κάθε crawl μπορεί να βρει νέα issues. Ο αριθμός των issues μπορεί να πέσει ενώ το σκορ πέφτει. Οι αποκλεισμένοι έλεγχοι δεν μετράνε. Τα notices «still impact your SEO» | Κείμενο διαβάστηκε 17/12/2026. Αντίγραφο: βλ. «Πρόσβαση και αντίγραφα» |
-| Reviewing Your Site Audit Issues (KB 541) | https://www.semrush.com/kb/541-site-audit-issues-report | Από απόσπασμα αναζήτησης: errors «most severe», warnings «medium severity», notices λιγότερο σοβαρά και «don't impact your overall site health score» | Να ανοιχτεί |
-| Site Audit Overview Report (KB 540) | https://www.semrush.com/kb/540-site-audit-overview | Από απόσπασμα αναζήτησης: τα «Top issues» εμφανίζονται «based on their priority level and the number of pages with said issue» | Να ανοιχτεί |
+| How is Site Health Score calculated? (KB 114) | https://www.semrush.com/kb/114-total-score | Το σκορ βασίζεται στο πλήθος errors και warnings. Τα errors έχουν μεγαλύτερο βάρος από τα warnings και τα notices και προτείνεται να διορθώνονται πρώτα. Η διόρθωση όλων των issues ενός check μετράει περισσότερο από τη διόρθωση δύο errors από δύο διαφορετικά checks. Το σκορ δεν εξαρτάται από το πλήθος των σελίδων που σαρώθηκαν. Κάθε crawl μπορεί να βρει νέα issues. Ο αριθμός των issues μπορεί να πέσει ενώ το σκορ πέφτει. Οι αποκλεισμένοι έλεγχοι δεν μετράνε. Τα notices «still impact your SEO» | Επιβεβαιώθηκε 17/12/2026 (στιγμιότυπα) |
+| Reviewing Your Site Audit Issues (KB 541) | https://www.semrush.com/kb/541-site-audit-issues-report | Errors: «the most severe issues on your site». Warnings: «issues of medium severity». Notices: «less severe than errors or warnings» και «don't impact your overall site health score» | Επιβεβαιώθηκε 17/12/2026 (στιγμιότυπο) |
+| Site Audit Overview Report (KB 540) | https://www.semrush.com/kb/540-site-audit-overview | Τα «Top issues» εμφανίζονται «based on their priority level and the number of pages with said issue». Στο Site Health Score: errors «the most severe issues», warnings «issues of medium severity» | Επιβεβαιώθηκε 17/12/2026 (στιγμιότυπο) |
 
 Το KB 1184 («Audit your website») δεν το ξαναβρήκα και δεν το χρησιμοποιώ.
 
 Πρόσβαση και αντίγραφα (τα αντίγραφα μένουν τοπικά και δεν μπαίνουν στο repo):
-- KB 542: 14/12/2026. Στιγμιότυπο στον φάκελο «σημαντικα screenshots». [ΝΑ ΣΥΜΠΛΗΡΩΘΕΙ: όνομα αρχείου]
-- KB 114: 17/12/2026. [ΝΑ ΣΥΜΠΛΗΡΩΘΕΙ: ονόματα αρχείων στιγμιοτύπων ή PDF]
-- KB 541, KB 540: δεν έχουν ανοιχτεί ακόμα.
+Όλα στον φάκελο «σημαντικα screenshots».
+- KB 542: 14/12/2026, `semrush_kb542_2026-12-14.png`.
+- KB 114: 17/12/2026, `semrush_kb114_2026-12-17_a.png`, `_b.png`, `_c.png`.
+- KB 541: 17/12/2026, `semrush_kb541_2026-12-17.png`.
+- KB 540: 17/12/2026, `semrush_kb540_2026-12-17.png`.
 
 Τι στηρίζεται και τι όχι:
 - Στηρίζεται σε πηγή: το Semrush προτείνει να αντιμετωπίζονται πρώτα τα errors, μετά τα warnings και μετά τα notices (KB 542, KB 114).
 - Δεν βρέθηκε: δημοσιευμένα βάρη ανά πρόβλημα και σειρά ανά διόρθωση. Το KB 114 δεν δίνει αριθμούς, άρα τα βάρη 3/2/1 μένουν δική μου επιλογή.
 - Δική μου κατασκευή (B1): η μετατροπή της σειράς των προβλημάτων σε σειρά διορθώσεων, με τη μέγιστη σοβαρότητα των προβλημάτων που λύνει κάθε διόρθωση. Δεν έχει επιβεβαιωθεί από τον επιβλέποντα.
-- Υποψήφιος κανόνας ισοβαθμίας από το ίδιο το εργαλείο: πρώτα η κατηγορία και μετά το πλήθος των σελίδων με το πρόβλημα (KB 540, «Top issues»). Αναφέρεται για το widget «Top issues» και όχι για σειρά διόρθωσης, άρα η χρήση του ως κανόνα ισοβαθμίας είναι δική μου επέκταση. Πρόταση και όχι απόφαση. Εκκρεμεί να ανοίξω το KB 540 και να ελέγξω στο export αν υπάρχει πλήθος σελίδων ανά πρόβλημα.
+- Υποψήφιος κανόνας ισοβαθμίας από το ίδιο το εργαλείο: πρώτα η κατηγορία και μετά το πλήθος των σελίδων με το πρόβλημα (KB 540, «Top issues»). Αναφέρεται για το widget «Top issues» και όχι για σειρά διόρθωσης, άρα η χρήση του ως κανόνα ισοβαθμίας είναι δική μου επέκταση. Η φράση δεν διευκρινίζει με ποια σειρά εφαρμόζονται τα δύο κριτήρια. Πρόταση και όχι απόφαση. Εκκρεμεί να ελέγξω στο export αν υπάρχει πλήθος σελίδων ανά πρόβλημα.
 
-Ασυνέπεια που πρέπει να ελεγχθεί: το KB 541 (από απόσπασμα) λέει ότι τα notices δεν επηρεάζουν το Site Health Score, ενώ το KB 114 λέει ότι τα errors έχουν μεγαλύτερο βάρος σε σύγκριση με τα warnings και τα notices και ότι τα notices «still impact your SEO». Δεν γράφω ότι το βάρος 0 για τα notices (ανάλυση ευαισθησίας 3/2/0) στηρίζεται στο εργαλείο, μέχρι να διαβάσω το KB 541.
+Notices: τα δύο κείμενα δεν είναι ξεκάθαρα συνεπή. Το KB 541 λέει ότι τα notices «don't impact your overall site health score». Το KB 114 λέει ότι τα errors έχουν μεγαλύτερο βάρος στο Site Health Score «compared to warnings and notices» και ότι τα notices «still impact your SEO» (το δεύτερο αφορά το SEO και όχι ρητά το σκορ). Η διατύπωση του KB 541 στηρίζει το βάρος 0 για τα notices (ανάλυση ευαισθησίας 3/2/0), αλλά οι δύο σελίδες μαζί δεν το κλείνουν. Τα βάρη 3/2/1 αφορούν τη σειρά των διορθώσεων και όχι τον υπολογισμό του Site Health, άρα η στήριξη από το εργαλείο είναι έμμεση. Στη διπλωματική το 3/2/0 αναφέρεται ως ανάλυση ευαισθησίας, με παραπομπή στο KB 541 και ρητή αναφορά ότι το KB 114 δεν είναι σαφές.
 
 Τι σημαίνει το KB 114 για το πρωτόκολλο. Προτάσεις, δεν έχουν μπει στο protocol.md και δεν τις έχει δει ο επιβλέπων:
 
