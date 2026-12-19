@@ -78,6 +78,16 @@ docs/verification/.
 - Τα KB 114 και KB 541 δεν συμφωνούν ξεκάθαρα για τα notices. Το KB 541 στηρίζει το βάρος 0 (3/2/0) μόνο έμμεσα, γιατί τα βάρη μου αφορούν τη σειρά διορθώσεων και όχι το Site Health. Λεπτομέρειες στο ideas.md.
 - Προτάσεις από το KB 114 για το πρωτόκολλο (να μην αποκλείονται checks, ίδιες ρυθμίσεις JS rendering και crawl source στις δύο σειρές) καταγράφηκαν στο ideas.md. Δεν μπήκαν στο protocol.md.
 
+## 19/12/2026
+- Backup του edge.dmsm2026.neuroverse.gr πριν από οποιαδήποτε δοκιμή. Ώρα: 5:23 PM (ώρα Ελλάδας). Μόνο ο φάκελος και η βάση του edge, τίποτα άλλο από τον κοινό λογαριασμό.
+- Βάση: dmsm2026_edge (όπως στο DB_NAME του wp-config.php), αρχείο .sql.gz, 1.587 KB.
+- Αρχεία, σε ξεχωριστά zip επειδή το ενιαίο zip του φακέλου (περίπου 763 MB) κόλλησε: themes 53.523 KB, uploads 90.435 KB, plugins 130.100 KB, υπόλοιπο wp-content 7.837 KB, ρίζα του site (αρχεία πυρήνα, wp-config.php, .htaccess και ξένα αρχεία) 88,85 KB.
+- Το υπόλοιπο wp-content περιέχει backuply, backups-dup-lite, fonts, imunify-security, jetpack-waf, languages, maintenance, mu-plugins, speedycache-config, upgrade, upgrade-temp-backup, wpbackitup_backups, wpbackitup_restore, wpo-cache και τα αρχεία advanced-cache.php, db.php, index.php, maintenance.php. Το cache δεν μπήκε στο backup.
+- Τα αρχεία του backup είναι τοπικά, έξω από το repo. Τα zip που δημιουργήθηκαν στον server σβήστηκαν μετά το κατέβασμα.
+- Κατάσταση του toggle llms.txt του Yoast (Settings > Site features): ανενεργό. Δεν το ενεργοποίησα. Καμία ενημέρωση plugins.
+- Παρατήρηση 1: στη ρίζα του site υπάρχουν αρχεία που δεν είναι του WordPress (1.php, bless241.php, CVC.php, czq.php, dff.php, em.php, em7.php, F.gz, w.zip). Δεν τα άνοιξα και δεν τα άλλαξα. Η προέλευσή τους είναι άγνωστη. Θα αναφερθούν στον υπεύθυνο του λογαριασμού του μαθήματος.
+- Παρατήρηση 2: το wp-content/db.php είχε 93 bytes και δικαιώματα 0777 (ημερομηνία 9/5/2026) στη λίστα του File Manager γύρω στις 20:19. Στο zip του backup και στο αρχείο που κατέβηκε αργότερα (~20:25) είναι άδειο (0 bytes). Αιτία άγνωστη. Το αρχικό περιεχόμενο δεν έχει αντίγραφο.
+
 ## Βιβλιογραφία (19 Αυγ – 26 Οκτ 2026)
 - Αναζήτηση μόνο στο Scopus, φίλτρα: Article/Conference Paper, Computer Science, English, 2014–2026 (το 2014 ως αρχή για να καλύπτεται η σύγχρονη βιβλιογραφία του web performance και των εργαλείων audit). Το Google Scholar και η grey literature (τεκμηρίωση Google, web.dev) μπαίνουν χωριστά, στο φύλλο Other_sources, και δεν προσμετρούνται στα νούμερα του Scopus.
 - Έξι νήματα: A (τεχνικοί παράγοντες SEO και ranking, ενημερωτικό), B (υπάρχοντα εργαλεία audit), C1 (προτεραιοποίηση διορθώσεων SEO), C2 (προτεραιοποίηση με εξαρτήσεις σε άλλους τομείς, δοκιμαστικό ώσπου να το επιβεβαιώσει ο επιβλέπων), D1 (πριν/μετά διορθώσεις σε επίπεδο site), D2 (σειρά και αλληλεπίδραση διορθώσεων).
