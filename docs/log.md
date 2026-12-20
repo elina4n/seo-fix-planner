@@ -88,6 +88,19 @@ docs/verification/.
 - Παρατήρηση 1: στη ρίζα του site υπάρχουν αρχεία που δεν είναι του WordPress (1.php, bless241.php, CVC.php, czq.php, dff.php, em.php, em7.php, F.gz, w.zip). Δεν τα άνοιξα και δεν τα άλλαξα. Η προέλευσή τους είναι άγνωστη. Θα αναφερθούν στον υπεύθυνο του λογαριασμού του μαθήματος.
 - Παρατήρηση 2: το wp-content/db.php είχε 93 bytes και δικαιώματα 0777 (ημερομηνία 9/5/2026) στη λίστα του File Manager γύρω στις 20:19. Στο zip του backup και στο αρχείο που κατέβηκε αργότερα (~20:25) είναι άδειο (0 bytes). Αιτία άγνωστη. Το αρχικό περιεχόμενο δεν έχει αντίγραφο.
 
+## 20/12/2026
+- Δημιουργία clone1 (clone1.edge.dmsm2026.neuroverse.gr). Η παλιά μερική βάση dmsm2026_clone1 (20,06 MB, χωρίς εγγραφή στο Softaculous) διαγράφηκε πριν από τη νέα κλωνοποίηση. Ο φάκελος clone1.edge… είχε μόνο αρχεία του cPanel.
+- Κλωνοποίηση του edge με Softaculous (Clone Installation). Τα αρχεία γράφτηκαν γύρω στις 18:32–18:33. Μήνυμα: «Congratulations, the installation was cloned successfully». Βάση του κλώνου: dmsm2026_clone1.
+- Έλεγχοι μετά την κλωνοποίηση: βάση dmsm2026_clone1 28,23 MB (edge 27,59 MB). siteurl και home = https://clone1.edge.dmsm2026.neuroverse.gr. Η διεύθυνση έμεινε στο clone1 κατά το άνοιγμα του site. Disk Usage: 8,3 GB (70,85%) πριν, 9,16 GB (78,16%) μετά, από 11,72 GB.
+- Τα ξένα αρχεία της ρίζας του edge (1.php, bless241.php, CVC.php, czq.php, dff.php, em.php, em7.php, F.gz, w.zip) δεν υπάρχουν στη ρίζα του clone1. Δεν αντιγράφηκαν.
+- wp-content/db.php: στο clone1 εμφανίζεται ως symlink (εικονίδιο συντόμευσης στο File Manager) 100 bytes, 0777. Στο edge ήταν 93 bytes, 0777, ημερομηνία 9/5/2026 (βλ. 19/12). Δεν εμφανίζεται καρτέλα Drop-in στα Πρόσθετα του clone1. Ο στόχος της συντόμευσης δεν ελέγχθηκε και το αρχείο δεν αγγίχτηκε.
+- Έλεγχος F01: τρεις διευθύνσεις βγάζουν 404 και στο clone1, όπως στο edge, με την ίδια σελίδα 404. Η αρχική ανοίγει.
+- Ευρετηρίαση: στον κώδικα της αρχικής το clone1 έχει «noindex, nofollow» και το edge «index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1». Το /robots.txt του clone1 βγάζει 404 (στο edge ελέγχθηκε). Η σύγκριση σάρωσης Semrush edge και clone1, λόγω της διαφοράς αυτής, εκκρεμεί.
+- Backup clone1 πριν από οποιαδήποτε δοκιμή, τοπικά, εκτός repo, στον φάκελο clone1_backup_2026-12-20. Ώρες αρχείων στον υπολογιστή: themes_clone1.zip 52,2 MB (19:57), plugins_clone1.zip 135 MB (19:59), uploads_clone1.zip 88,3 MB (20:03), clone1_wpcontent_other.zip 7,65 MB (20:12), clone1_root.zip 58,9 KB (20:18), dmsm2026_clone1.sql.gz 1,51 MB (20:30). Η βάση εξήχθη από το phpMyAdmin (Export, Custom, SQL, gzip, Add DROP TABLE [ενεργό]). Τα zip που δημιουργήθηκαν στον server σβήστηκαν μετά το κατέβασμα.
+- Σύγκριση με το backup του edge: themes, uploads και υπόλοιπο wp-content έχουν ίδιο μέγεθος. Τα plugins έχουν 135 MB έναντι περίπου 127 MB (130.100 KB) στο edge. Ο φάκελος plugins του clone1 είχε ώρα τροποποίησης 7:26 μ.μ., μετά την κλωνοποίηση.
+- Κατάσταση toggle llms.txt του Yoast στο clone1: [ανενεργό / ενεργό]. Δεν το ενεργοποίησα. Καμία ενημέρωση plugins.
+- Η διαχείριση του λογαριασμού δεν ενημερώθηκε για τα ξένα αρχεία και το db.php.
+
 ## Βιβλιογραφία (19 Αυγ – 26 Οκτ 2026)
 - Αναζήτηση μόνο στο Scopus, φίλτρα: Article/Conference Paper, Computer Science, English, 2014–2026 (το 2014 ως αρχή για να καλύπτεται η σύγχρονη βιβλιογραφία του web performance και των εργαλείων audit). Το Google Scholar και η grey literature (τεκμηρίωση Google, web.dev) μπαίνουν χωριστά, στο φύλλο Other_sources, και δεν προσμετρούνται στα νούμερα του Scopus.
 - Έξι νήματα: A (τεχνικοί παράγοντες SEO και ranking, ενημερωτικό), B (υπάρχοντα εργαλεία audit), C1 (προτεραιοποίηση διορθώσεων SEO), C2 (προτεραιοποίηση με εξαρτήσεις σε άλλους τομείς, δοκιμαστικό ώσπου να το επιβεβαιώσει ο επιβλέπων), D1 (πριν/μετά διορθώσεις σε επίπεδο site), D2 (σειρά και αλληλεπίδραση διορθώσεων).
