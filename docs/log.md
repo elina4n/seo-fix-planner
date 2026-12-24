@@ -101,6 +101,20 @@ docs/verification/.
 - Κατάσταση toggle llms.txt του Yoast στο clone1: [ανενεργό / ενεργό]. Δεν το ενεργοποίησα. Καμία ενημέρωση plugins.
 - Η διαχείριση του λογαριασμού δεν ενημερώθηκε για τα ξένα αρχεία και το db.php.
 
+## 24/12/2026
+- Δημιουργία clone2. Το subdomain clone2.edge.dmsm2026.neuroverse.gr δεν υπήρχε, δημιουργήθηκε στο cPanel (Domains) με δικό του φάκελο. Πριν την κλωνοποίηση το HTTPS του έβγαζε 404 χωρίς προειδοποίηση πιστοποιητικού. Δεν υπήρχε παλιά βάση clone2.
+- Κλωνοποίηση του edge με Softaculous. Τα αρχεία γράφτηκαν περίπου 12:14–12:15. Μήνυμα: «cloned successfully». Βάση: dmsm2026_clone2.
+- Μεγέθη φακέλων (Disk Usage): clone2 763,38 MB, clone1 762,84 MB, edge 765,12 MB. Το συνολικό Disk Usage της αρχικής (9,21 GB) δεν είχε ανανεωθεί αμέσως μετά.
+- Βάσεις στο phpMyAdmin (γραμμή Sum): edge 127 πίνακες, 45.486 γραμμές, 25,3 MiB. clone2 127 πίνακες, 45.503 γραμμές, 28,4 MiB. clone1 128 πίνακες, 45.873 γραμμές, 30,0 MiB. Ο επιπλέον πίνακας του clone1 είναι ο wp_imunify_bot_violations (plugin ασφαλείας του παρόχου). Τα cPanel MB της βάσης του edge (25,33) και των κλώνων (28,08 και 29,98) διαφέρουν, αλλά το περιεχόμενο του clone2 ταιριάζει με το edge.
+- Έλεγχοι clone2: στη ρίζα δεν υπάρχουν τα ξένα αρχεία του edge, siteurl και home δείχνουν στο clone2, η αρχική ανοίγει και όλες οι εσωτερικές σελίδες που δοκιμάστηκαν βγάζουν 404 όπως στο edge.
+- Εμφάνιση clone2 σε ιδιωτικό παράθυρο: σωστή. Στο F12 δεν υπάρχουν 404 σε αρχεία wpo-minify. Υπάρχουν μόνο τα αιτήματα του stats.wp.com που μπλοκάρει ο browser και ένα 404 σε διεύθυνση «undefined» (το ίδιο υπήρχε και στο clone1).
+- Ευρετηρίαση clone2: πριν «index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1», όπως στο edge. Την αποθάρρυνση την ενεργοποίησα εγώ (Ρυθμίσεις → Ανάγνωση). Τώρα «noindex, nofollow», όπως στο clone1.
+- Toggle llms.txt του Yoast στο clone2: ανενεργό. Δεν το ενεργοποίησα. Καμία ενημέρωση plugins.
+- Backup clone2 πριν από οποιαδήποτε δοκιμή (τοπικά, εκτός repo, φάκελος clone2_backup_2026-12-24). Ώρες αρχείων στον υπολογιστή: clone2_wpcontent_other.zip 7,78 MB (14:14, το File Manager το ονόμασε προσωρινά backuply.zip), themes_clone2.zip 52,2 MB (14:16), plugins_clone2.zip 135 MB (14:18), uploads_clone2.zip 88,3 MB (14:19), clone2_root.zip 58,9 KB (14:21), dmsm2026_clone2.sql.gz 1,55 MB (14:23). Το υπόλοιπο wp-content περιέχει το wpo-cache, όπως στα backup του edge και του clone1. Cache: cache_clone2.zip, 279 KB (14:29) . Βάση: phpMyAdmin, Export, Custom, SQL, gzip, Add DROP TABLE [ενεργό]. Τα zip του server [σβήστηκαν].
+- Το zip των plugins του clone2 έχει το ίδιο μέγεθος με του clone1 (135 MB), έναντι περίπου 127 MB στο backup του edge της 19/12. Η διαφορά δεν είναι ειδική του clone1. Αιτία: άγνωστη.
+- Πρόβλημα στο clone1: η αρχική δεν φορτώνει τα στυλ (σε ιδιωτικό παράθυρο), ενώ το edge και το clone2 φαίνονται σωστά. Το F12 δείχνει πολλά 404 σε αρχεία /wp-content/cache/wpo-minify/… (συμπιεσμένα CSS και JS του WP-Optimize). Δεν είναι 403, άρα δεν φταίει ο Imunify. Αιτία: άγνωστη. Το clone1 θα ξαναγίνει από το edge και το backup της 20/12 δεν ισχύει πια.
+- Εκκρεμεί: νέο clone1 με έλεγχο εμφάνισης και backup, σύγκριση σάρωσης Semrush edge και clone, και αν το Semrush δεν μπλοκάρεται από το plugin ασφαλείας.
+
 ## Βιβλιογραφία (19 Αυγ – 26 Οκτ 2026)
 - Αναζήτηση μόνο στο Scopus, φίλτρα: Article/Conference Paper, Computer Science, English, 2014–2026 (το 2014 ως αρχή για να καλύπτεται η σύγχρονη βιβλιογραφία του web performance και των εργαλείων audit). Το Google Scholar και η grey literature (τεκμηρίωση Google, web.dev) μπαίνουν χωριστά, στο φύλλο Other_sources, και δεν προσμετρούνται στα νούμερα του Scopus.
 - Έξι νήματα: A (τεχνικοί παράγοντες SEO και ranking, ενημερωτικό), B (υπάρχοντα εργαλεία audit), C1 (προτεραιοποίηση διορθώσεων SEO), C2 (προτεραιοποίηση με εξαρτήσεις σε άλλους τομείς, δοκιμαστικό ώσπου να το επιβεβαιώσει ο επιβλέπων), D1 (πριν/μετά διορθώσεις σε επίπεδο site), D2 (σειρά και αλληλεπίδραση διορθώσεων).
