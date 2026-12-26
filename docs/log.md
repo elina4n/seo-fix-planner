@@ -125,6 +125,22 @@ docs/verification/.
 - Αλλαγή στο πρωτόκολλο που προτείνω: πριν από κάθε μετρημένη σειρά, έλεγχος ότι η αρχική φαίνεται σωστά σε ιδιωτικό παράθυρο και ότι το F12 δεν δείχνει 404 σε wpo-minify.
 - Εκκρεμεί: σύγκριση σάρωσης Semrush edge και κλώνων (noindex, plugin ασφαλείας του παρόχου), έλεγχος των αυτόματων ενημερώσεων plugins στο edge (δεν έγινε), practice.
 
+## 26/12/2026 — κλώνοι σε index, follow και νέα backups
+
+- Settings → Reading: ξετσεκαρίστηκε το «Discourage search engines» σε clone1 και clone2.
+  Purge μόνο του page cache (WP-Optimize), τίποτα στο Minify. Επίσκεψη αρχικής.
+- Έλεγχος: blog_public = 1 στις βάσεις dmsm2026_clone1 και dmsm2026_clone2
+  (SELECT στο phpMyAdmin). Ctrl+U και F12: [clone1: ΟΚ / clone2: συμπλήρωσε].
+- Νέα backups (ώρα, μέγεθος):
+  clone1: wpcontent_other 8,03 MB (12:30), cache 283 KB (12:30), sql.gz 1,38 MB (12:31)
+  clone2: wpcontent_other 8,03 MB (12:47), cache 310 KB (12:47), sql.gz 1,80 MB (12:48)
+- Ξανακάνει: μόνο αυτά τα τρία. Τα παλιά πήγαν στο _old_noindex και σβήστηκαν.
+  Τα zip του server σβήστηκαν με Skip the trash [επιβεβαίωσε]. Add DROP TABLE: [επιβεβαίωσε].
+- Παρατήρηση: το μέγεθος της βάσης του clone2 αυξήθηκε 16%, του clone1 μειώθηκε 7%. Αιτία άγνωστη.
+  Sum clone1 / clone2: [συμπλήρωσε πίνακες και γραμμές].
+- Το «Filter rows» του phpMyAdmin φιλτράρει μόνο τις 25 γραμμές της σελίδας. Για αναζήτηση χρησιμοποίησε SQL ή Search.
+- Εκκρεμεί: δοκιμαστικό crawl Semrush στο clone1 (όριο 100 σελίδων).
+
 ## Βιβλιογραφία (19 Αυγ – 26 Οκτ 2026)
 - Αναζήτηση μόνο στο Scopus, φίλτρα: Article/Conference Paper, Computer Science, English, 2014–2026 (το 2014 ως αρχή για να καλύπτεται η σύγχρονη βιβλιογραφία του web performance και των εργαλείων audit). Το Google Scholar και η grey literature (τεκμηρίωση Google, web.dev) μπαίνουν χωριστά, στο φύλλο Other_sources, και δεν προσμετρούνται στα νούμερα του Scopus.
 - Έξι νήματα: A (τεχνικοί παράγοντες SEO και ranking, ενημερωτικό), B (υπάρχοντα εργαλεία audit), C1 (προτεραιοποίηση διορθώσεων SEO), C2 (προτεραιοποίηση με εξαρτήσεις σε άλλους τομείς, δοκιμαστικό ώσπου να το επιβεβαιώσει ο επιβλέπων), D1 (πριν/μετά διορθώσεις σε επίπεδο site), D2 (σειρά και αλληλεπίδραση διορθώσεων).
