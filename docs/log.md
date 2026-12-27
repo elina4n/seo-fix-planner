@@ -183,6 +183,7 @@ docs/verification/.
 - Audit id των URLs της F01 στο timer: semrush_2026-12-07. Είναι το πιο πρόσφατο audit πριν
   την κλωνοποίηση (20/12) και τα URLs του ελέγχθηκαν με το checks.py στις 27/12 (0/19 στο clone1 και στο
   edge). Το A3 παραμένει με βάση το 4/10 (απόφαση 7).
+  Πρόσθεσα στο catalog/severity_semrush.yaml τα δύο είδη του audit 7/12 που είχαν άγνωστη σοβαρότητα, με βάση το Semrush > Site Audit > Issues: «Nofollow attributes in internal links» (warning) και «Links with no anchor text» (notice). Τα πλήθη στο Semrush (Errors 3, Warnings 6, Notices 3) ταιριάζουν με το yaml. Re-ingest του 7/12: 12 είδη, 77 εμφανίσεις, 21 σελίδες, κανένα «unknown» σε κανένα audit. Το «Broken internal JavaScript and CSS files» δεν προστέθηκε στο yaml, γιατί δεν εμφανίζεται στο 7/12.
 
 
 ## Βιβλιογραφία (19 Αυγ – 26 Οκτ 2026)
