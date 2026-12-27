@@ -7,13 +7,21 @@
 
     python src/timer_app.py
 
-Γράφει δύο αρχεία στο data/timings/ για κάθε δοκιμή:
+Γράφει τρία αρχεία στο data/timings/ για κάθε δοκιμή:
     <δοκιμή>_events.csv   ό,τι έγινε, με την ώρα του
     <δοκιμή>_summary.csv  ένας χρόνος ανά διόρθωση
+    <δοκιμή>_states.csv   η κατάσταση ΟΛΩΝ των διορθώσεων σε κάθε γύρο ελέγχου
+
+Στόχος και παρατήρηση: στο πεδίο "Στόχος" γράφεις ποιες διορθώσεις δουλεύεις σε
+αυτή τη δοκιμή (π.χ. F02, ή F01,F03). Το all_solved αφορά μόνο αυτές. Οι
+υπόλοιπες του πεδίου παρατηρούνται σε κάθε γύρο: αν λυθεί κάποια χωρίς να τη
+δουλέψεις, γράφεται side_effect_solved (επικάλυψη). Όσες έχουν λυθεί
+εξακολουθούν να ελέγχονται: αν χαλάσουν ξανά, γράφεται broken_again.
 """
 import csv
 import hashlib
 import queue
+import re
 import subprocess
 import threading
 import time
@@ -68,10 +76,35 @@ def code_version():
     return commit, ("yes" if changes else "no")
 
 
-class Session:
-    """Μία δοκιμή: ένας κλώνος, μία σειρά (model / semrush / practice)."""
+def short(fix_id):
+    """F01_routing -> F01"""
+    return fix_id.split("_")[0]
 
-    def __init__(self, site, clone, order, audit_id=None, fixes=None):
+
+def resolve_targets(text, fixes):
+    """Από κείμενο όπως "F01, F03" βγάζει τα πλήρη id. Κενό = όλες οι διορθώσεις."""
+    ids = [f["id"] for f in fixes]
+    tokens = [t for t in re.split(r"[,\s+]+", text.strip()) if t]
+    if not tokens:
+        return ids
+    out = []
+    for tok in tokens:
+        hits = [i for i in ids if i.upper().startswith(tok.upper())]
+        if len(hits) != 1:
+            raise ValueError(f"Άγνωστη ή ασαφής διόρθωση: {tok}")
+        if hits[0] not in out:
+            out.append(hits[0])
+    return out
+
+
+class Session:
+    """Μία δοκιμή: ένας κλώνος, μία σειρά (model / semrush / practice / single / pair).
+
+    Ελέγχονται πάντα όλες οι in-scope διορθώσεις (self.fixes). Στόχος
+    (self.targets) είναι όσες δουλεύεις: το all_solved αφορά μόνο αυτές."""
+
+    def __init__(self, site, clone, order, audit_id=None, fixes=None,
+                 targets=None, label=""):
         self.site = site
         self.clone = clone
         self.order = order
@@ -79,9 +112,23 @@ class Session:
         self.fixes = fixes if fixes is not None else checks.load_fixes()
         self.audit_paths = checks.load_audit_paths(audit_id)
 
-        self.id = datetime.now().strftime("%Y%m%d_%H%M%S") + f"_{clone}_{order}"
+        ids = [f["id"] for f in self.fixes]
+        self.targets = list(targets) if targets else list(ids)
+        unknown = [t for t in self.targets if t not in ids]
+        if unknown:
+            raise ValueError(f"Στόχοι εκτός πεδίου: {unknown}")
+        self.label = label
+
+        suffix = ""
+        if len(self.targets) < len(ids):
+            suffix += "_" + "-".join(short(t) for t in self.targets)
+        if label:
+            suffix += "_" + re.sub(r"[^\w.-]", "", label)
+        self.id = datetime.now().strftime("%Y%m%d_%H%M%S") + f"_{clone}_{order}{suffix}"
         self.lock = threading.Lock()
         self.events = []
+        self.states_log = []       # μία γραμμή ανά διόρθωση σε κάθε γύρο ελέγχου
+        self.round = 0             # αριθμός γύρου ελέγχου (0 = αρχικός έλεγχος)
         self.start_time = None
         self.stop_time = None
         self.pauses = []           # [(αρχή, τέλος ή None)]
@@ -94,7 +141,12 @@ class Session:
                 "passed": 0, "total": 0, "detail": "",
                 "streak": 0,           # συνεχόμενοι επιτυχημένοι έλεγχοι
                 "first_pass": None,    # πρώτη φορά που πέρασε
+                "first_round": None,   # σε ποιον γύρο ελέγχου πέρασε πρώτη φορά
                 "solved_at": None,     # επιβεβαιωμένη λύση (= first_pass)
+                "fail_streak": 0,      # συνεχόμενες αποτυχίες αφού λύθηκε
+                "first_fail": None,
+                "broken": False,       # έχει χαλάσει ξανά αυτή τη στιγμή;
+                "times_broken": 0,     # πόσες φορές χάλασε ξανά
             }
 
     # --- χρόνος ---
@@ -132,7 +184,8 @@ class Session:
         run_info = (f"code={commit} uncommitted_changes={dirty} "
                     f"fixes_yaml={file_hash(checks.FIXES_FILE)} "
                     f"protocol={file_hash(PROTOCOL_FILE)} "
-                    f"scope={','.join(f['id'] for f in self.fixes)}")
+                    f"scope={','.join(f['id'] for f in self.fixes)} "
+                    f"targets={','.join(self.targets)} label={self.label or '-'}")
         with self.lock:
             self.start_time = now()
             self.log("start", detail=f"site={self.site} clone={self.clone} order={self.order}")
@@ -145,6 +198,7 @@ class Session:
                 s.update(passed=passed, total=total, detail=detail)
                 s["baseline_ok"] = checks.is_solved(passed, total)
                 self.log("baseline", f["id"], f"{passed}/{total} {detail}")
+                self._snap(f["id"], passed, total, s["baseline_ok"], now(), detail)
 
     def pause(self):
         with self.lock:
@@ -163,41 +217,78 @@ class Session:
         with self.lock:
             self.log("note", detail=text)
 
+    def _snap(self, fid, passed, total, ok, t, detail=""):
+        """Γράφει την κατάσταση μιας διόρθωσης σε αυτόν τον γύρο (καλείται με το lock)."""
+        self.states_log.append({
+            "time": iso(t), "net_seconds": round(self.net(t), 1), "round": self.round,
+            "fix": fid, "role": "target" if fid in self.targets else "observed",
+            "passed": passed, "total": total, "solved": int(bool(ok)), "detail": detail,
+        })
+
     def poll(self):
-        """Ένας γύρος ελέγχων. Επιστρέφει τις διορθώσεις που μόλις λύθηκαν."""
+        """Ένας γύρος ελέγχων. Ελέγχονται ΟΛΕΣ οι διορθώσεις του πεδίου, και οι
+        λυμένες (για να φανεί αν κάποια χαλάει ξανά, χωρίς να αλλάζει το solved_at).
+        Επιστρέφει τις διορθώσεις που μόλις λύθηκαν."""
         newly = []
+        self.round += 1
         for f in self.fixes:
-            s = self.state[f["id"]]
-            if s["solved_at"] is not None or s["baseline_ok"]:
-                continue
+            fid = f["id"]
+            s = self.state[fid]
             t = now()
             passed, total, detail = checks.run_check(self.site, f, self.audit_paths)
+            ok = checks.is_solved(passed, total)
             with self.lock:
                 if (passed, total) != (s["passed"], s["total"]):
-                    self.log("progress", f["id"], f"{passed}/{total} {detail}", t)
+                    self.log("progress", fid, f"{passed}/{total} {detail}", t)
                 s.update(passed=passed, total=total, detail=detail)
-                if checks.is_solved(passed, total):
+                self._snap(fid, passed, total, ok, t, detail)
+
+                if s["solved_at"] is not None or s["baseline_ok"]:
+                    # ήδη λυμένο: μόνο παρακολούθηση. Χρειάζονται CONFIRM
+                    # συνεχόμενες αποτυχίες, για να μην μετρήσει ένα προσωρινό σφάλμα.
+                    if ok:
+                        s["fail_streak"] = 0
+                        if s["broken"]:
+                            s["broken"] = False
+                            self.log("ok_again", fid, detail, t)
+                    else:
+                        if s["fail_streak"] == 0:
+                            s["first_fail"] = t
+                        s["fail_streak"] += 1
+                        if s["fail_streak"] >= CONFIRM and not s["broken"]:
+                            s["broken"] = True
+                            s["times_broken"] += 1
+                            self.log("broken_again", fid, detail, s["first_fail"])
+                    continue
+
+                if ok:
                     if s["streak"] == 0:
                         s["first_pass"] = t
+                        s["first_round"] = self.round
                     s["streak"] += 1
                     if s["streak"] >= CONFIRM:
                         s["solved_at"] = s["first_pass"]
-                        self.log("solved", f["id"], detail, s["solved_at"])
-                        newly.append(f["id"])
+                        self.log("solved", fid, detail, s["solved_at"])
+                        if fid not in self.targets:
+                            self.log("side_effect_solved", fid,
+                                     "λύθηκε χωρίς να είναι στόχος", s["solved_at"])
+                        newly.append(fid)
                 else:
                     s["streak"] = 0
                     s["first_pass"] = None
+                    s["first_round"] = None
         self._check_all_solved()
         return newly
 
     def _check_all_solved(self):
-        """Γράφει το γεγονός all_solved μία φορά, όταν κάθε διόρθωση του πεδίου
-        είναι λυμένη (ή ήταν ήδη λυμένη στην αρχή). Η ώρα του γεγονότος είναι η
+        """Γράφει το γεγονός all_solved μία φορά, όταν κάθε διόρθωση-στόχος
+        είναι λυμένη (ή ήταν ήδη λυμένη στην αρχή). Χωρίς επιλογή στόχων, οι
+        στόχοι είναι όλες οι διορθώσεις του πεδίου. Η ώρα του γεγονότος είναι η
         λύση της τελευταίας διόρθωσης, όχι η στιγμή που πατάς Stop."""
         with self.lock:
             if self.all_solved_at is not None:
                 return
-            states = list(self.state.values())
+            states = [self.state[t] for t in self.targets]
             if not all(s["solved_at"] is not None or s["baseline_ok"] for s in states):
                 return
             solved_times = [s["solved_at"] for s in states if s["solved_at"] is not None]
@@ -223,6 +314,21 @@ class Session:
         Ο χρόνος μιας διόρθωσης μετράει από τη λύση της προηγούμενης (ή την αρχή)."""
         solved = [(fid, s) for fid, s in self.state.items() if s["solved_at"] is not None]
         solved.sort(key=lambda x: x[1]["solved_at"])
+        by_round = {}
+        for fid, s in solved:
+            by_round.setdefault(s["first_round"], []).append(fid)
+
+        def extra(fid, s):
+            same = [x for x in by_round.get(s["first_round"], []) if x != fid] \
+                if s["solved_at"] is not None else []
+            return {
+                "role": "target" if fid in self.targets else "observed",
+                "same_poll_as": " ".join(short(x) for x in same),
+                "times_broken": s["times_broken"],
+                "targets": " ".join(short(t) for t in self.targets),
+                "label": self.label,
+            }
+
         rows, previous = [], 0.0
         for rank, (fid, s) in enumerate(solved, 1):
             at = self.net(s["solved_at"])
@@ -233,6 +339,7 @@ class Session:
                 "net_from_start_s": round(at, 1),
                 "net_duration_s": round(at - previous, 1),
                 "baseline_ok": s["baseline_ok"], "detail": s["detail"],
+                **extra(fid, s),
             })
             previous = at
         for fid, s in self.state.items():
@@ -244,6 +351,7 @@ class Session:
                     "baseline_ok": s["baseline_ok"],
                     "detail": ("ήταν ήδη λυμένο στην αρχή: " if s["baseline_ok"] else "δεν λύθηκε: ")
                               + s["detail"],
+                    **extra(fid, s),
                 })
         return rows
 
@@ -251,6 +359,7 @@ class Session:
         TIMINGS_DIR.mkdir(parents=True, exist_ok=True)
         events_file = TIMINGS_DIR / f"{self.id}_events.csv"
         summary_file = TIMINGS_DIR / f"{self.id}_summary.csv"
+        states_file = TIMINGS_DIR / f"{self.id}_states.csv"
         with self.lock:
             with open(events_file, "w", newline="", encoding="utf-8-sig") as f:
                 w = csv.DictWriter(f, fieldnames=["time", "net_seconds", "event", "fix", "detail"])
@@ -261,7 +370,12 @@ class Session:
                 w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
                 w.writeheader()
                 w.writerows(rows)
-        return events_file, summary_file
+            with open(states_file, "w", newline="", encoding="utf-8-sig") as f:
+                w = csv.DictWriter(f, fieldnames=["time", "net_seconds", "round", "fix",
+                                                  "role", "passed", "total", "solved", "detail"])
+                w.writeheader()
+                w.writerows(self.states_log)
+        return events_file, summary_file, states_file
 
 
 # --- το παράθυρο ----------------------------------------------------------------
@@ -285,13 +399,18 @@ def run_gui():
     clone_var = tk.StringVar(value="clone1")
     order_var = tk.StringVar(value="model")
     audit_var = tk.StringVar(value="")
+    targets_var = tk.StringVar(value="")
+    label_var = tk.StringVar(value="")
     for i, (label, var) in enumerate([("Site", site_var), ("Κλώνος", clone_var),
-                                      ("Audit id (προαιρ.)", audit_var)]):
+                                      ("Audit id (προαιρ.)", audit_var),
+                                      ("Στόχος (π.χ. F02 ή F01,F03· κενό = όλες)", targets_var),
+                                      ("Ετικέτα (π.χ. r1)", label_var)]):
         ttk.Label(form, text=label).grid(row=i, column=0, sticky="w")
         ttk.Entry(form, textvariable=var, width=45).grid(row=i, column=1, sticky="we")
-    ttk.Label(form, text="Σειρά").grid(row=3, column=0, sticky="w")
-    ttk.Combobox(form, textvariable=order_var, values=["model", "semrush", "practice"],
-                 state="readonly", width=12).grid(row=3, column=1, sticky="w")
+    ttk.Label(form, text="Σειρά").grid(row=5, column=0, sticky="w")
+    ttk.Combobox(form, textvariable=order_var,
+                 values=["model", "semrush", "practice", "single", "pair"],
+                 state="readonly", width=12).grid(row=5, column=1, sticky="w")
 
     # κουμπιά και ρολόι
     bar = ttk.Frame(root, padding=(8, 0))
@@ -333,14 +452,16 @@ def run_gui():
         tree.delete(*tree.get_children())
         with session.lock:
             for fid, s in session.state.items():
-                if s["baseline_ok"]:
+                if s["broken"]:
+                    status = "ΧΑΛΑΣΕ ξανά"
+                elif s["baseline_ok"]:
                     status = "ήδη λυμένο"
                 elif s["solved_at"] is not None:
-                    status = "ΛΥΘΗΚΕ"
+                    status = "ΛΥΘΗΚΕ" + ("" if fid in session.targets else " (παρενέργεια)")
                 elif s["baseline_ok"] is None:
                     status = "έλεγχος..."
                 else:
-                    status = "ανοιχτό"
+                    status = "ανοιχτό" if fid in session.targets else "παρατήρηση"
                 t = mmss(session.net(s["solved_at"])) if s["solved_at"] else ""
                 tree.insert("", "end", text=fid,
                             values=(status, f"{s['passed']}/{s['total']}", t, s["detail"]))
@@ -356,10 +477,14 @@ def run_gui():
                     root.bell()
                 refresh_table()
                 if kind == "all_solved":
+                    if session.order in ("single", "pair"):
+                        tail = "Πάτα Stop και μετά κάνε την επαναφορά του κλώνου."
+                    else:
+                        tail = ("Κάνε Pause, ξεκίνα το re-audit στο Semrush "
+                                "και μετά πάτα Stop.")
                     messagebox.showinfo(
-                        "Όλες οι διορθώσεις λύθηκαν",
-                        f"Καθαρός χρόνος της δοκιμής: {payload}\n\n"
-                        "Κάνε Pause, ξεκίνα το re-audit στο Semrush και μετά πάτα Stop.")
+                        "Οι στόχοι λύθηκαν",
+                        f"Καθαρός χρόνος της δοκιμής: {payload}\n\n{tail}")
                 if kind == "already":
                     messagebox.showwarning(
                         "Ήδη λυμένα",
@@ -391,8 +516,14 @@ def run_gui():
         if not site.startswith("http"):
             messagebox.showerror("Site", "Το site πρέπει να αρχίζει με https://")
             return
-        session = Session(site, clone_var.get().strip() or "clone",
-                          order_var.get(), audit_var.get().strip() or None)
+        try:
+            targets = resolve_targets(targets_var.get(), checks.load_fixes())
+            session = Session(site, clone_var.get().strip() or "clone",
+                              order_var.get(), audit_var.get().strip() or None,
+                              targets=targets, label=label_var.get().strip())
+        except ValueError as e:
+            messagebox.showerror("Στόχος", str(e))
+            return
         start_btn.config(state="disabled")
         pause_btn.config(state="normal")
         stop_btn.config(state="normal")
@@ -412,11 +543,13 @@ def run_gui():
         if not messagebox.askyesno("Stop", "Τέλος της δοκιμής;"):
             return
         worker_stop.set()
-        events_file, summary_file = session.stop()
+        events_file, summary_file, states_file = session.stop()
         refresh_table()
         for b in (pause_btn, stop_btn, note_btn):
             b.config(state="disabled")
-        messagebox.showinfo("Αποθηκεύτηκε", f"{events_file.name}\n{summary_file.name}\n\nστο data/timings/")
+        messagebox.showinfo("Αποθηκεύτηκε",
+                            f"{events_file.name}\n{summary_file.name}\n{states_file.name}"
+                            "\n\nστο data/timings/")
 
     def on_note():
         text = note_var.get().strip()
