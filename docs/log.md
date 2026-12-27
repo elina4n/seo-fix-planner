@@ -96,9 +96,9 @@ docs/verification/.
 - wp-content/db.php: στο clone1 εμφανίζεται ως symlink (εικονίδιο συντόμευσης στο File Manager) 100 bytes, 0777. Στο edge ήταν 93 bytes, 0777, ημερομηνία 9/5/2026 (βλ. 19/12). Δεν εμφανίζεται καρτέλα Drop-in στα Πρόσθετα του clone1. Ο στόχος της συντόμευσης δεν ελέγχθηκε και το αρχείο δεν αγγίχτηκε.
 - Έλεγχος F01: τρεις διευθύνσεις βγάζουν 404 και στο clone1, όπως στο edge, με την ίδια σελίδα 404. Η αρχική ανοίγει.
 - Ευρετηρίαση: στον κώδικα της αρχικής το clone1 έχει «noindex, nofollow» και το edge «index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1». Το /robots.txt του clone1 βγάζει 404 (στο edge ελέγχθηκε). Η σύγκριση σάρωσης Semrush edge και clone1, λόγω της διαφοράς αυτής, εκκρεμεί.
-- Backup clone1 πριν από οποιαδήποτε δοκιμή, τοπικά, εκτός repo, στον φάκελο clone1_backup_2026-12-20. Ώρες αρχείων στον υπολογιστή: themes_clone1.zip 52,2 MB (19:57), plugins_clone1.zip 135 MB (19:59), uploads_clone1.zip 88,3 MB (20:03), clone1_wpcontent_other.zip 7,65 MB (20:12), clone1_root.zip 58,9 KB (20:18), dmsm2026_clone1.sql.gz 1,51 MB (20:30). Η βάση εξήχθη από το phpMyAdmin (Export, Custom, SQL, gzip, Add DROP TABLE [ενεργό]). Τα zip που δημιουργήθηκαν στον server σβήστηκαν μετά το κατέβασμα.
+- Backup clone1 πριν από οποιαδήποτε δοκιμή, τοπικά, εκτός repo, στον φάκελο clone1_backup_2026-12-20. Ώρες αρχείων στον υπολογιστή: themes_clone1.zip 52,2 MB (19:57), plugins_clone1.zip 135 MB (19:59), uploads_clone1.zip 88,3 MB (20:03), clone1_wpcontent_other.zip 7,65 MB (20:12), clone1_root.zip 58,9 KB (20:18), dmsm2026_clone1.sql.gz 1,51 MB (20:30). Η βάση εξήχθη από το phpMyAdmin (Export, Custom, SQL, gzip, Add DROP TABLE: ναι (27/12/2026: 128 DROP TABLE IF EXISTS στο .sql.gz της 20/12, όσοι και οι πίνακες του clone1 τότε (128, βλ. 20/12), backup πλέον _obsolete)). Τα zip που δημιουργήθηκαν στον server σβήστηκαν μετά το κατέβασμα.
 - Σύγκριση με το backup του edge: themes, uploads και υπόλοιπο wp-content έχουν ίδιο μέγεθος. Τα plugins έχουν 135 MB έναντι περίπου 127 MB (130.100 KB) στο edge. Ο φάκελος plugins του clone1 είχε ώρα τροποποίησης 7:26 μ.μ., μετά την κλωνοποίηση.
-- Κατάσταση toggle llms.txt του Yoast στο clone1: [ανενεργό / ενεργό]. Δεν το ενεργοποίησα. Καμία ενημέρωση plugins.
+- Κατάσταση toggle llms.txt του Yoast στο clone1: δεν καταγράφηκε (το clone1 της 20/12 αντικαταστάθηκε στις 24/12, ισχύει η εγγραφή της 24/12). Δεν το ενεργοποίησα. Καμία ενημέρωση plugins.
 - Η διαχείριση του λογαριασμού δεν ενημερώθηκε για τα ξένα αρχεία και το db.php.
 
 ## 24/12/2026
@@ -110,7 +110,7 @@ docs/verification/.
 - Εμφάνιση clone2 σε ιδιωτικό παράθυρο: σωστή. Στο F12 δεν υπάρχουν 404 σε αρχεία wpo-minify. Υπάρχουν μόνο τα αιτήματα του stats.wp.com που μπλοκάρει ο browser και ένα 404 σε διεύθυνση «undefined» (το ίδιο υπήρχε και στο clone1).
 - Ευρετηρίαση clone2: πριν «index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1», όπως στο edge. Την αποθάρρυνση την ενεργοποίησα εγώ (Ρυθμίσεις → Ανάγνωση). Τώρα «noindex, nofollow», όπως στο clone1.
 - Toggle llms.txt του Yoast στο clone2: ανενεργό. Δεν το ενεργοποίησα. Καμία ενημέρωση plugins.
-- Backup clone2 πριν από οποιαδήποτε δοκιμή (τοπικά, εκτός repo, φάκελος clone2_backup_2026-12-24). Ώρες αρχείων στον υπολογιστή: clone2_wpcontent_other.zip 7,78 MB (14:14, το File Manager το ονόμασε προσωρινά backuply.zip), themes_clone2.zip 52,2 MB (14:16), plugins_clone2.zip 135 MB (14:18), uploads_clone2.zip 88,3 MB (14:19), clone2_root.zip 58,9 KB (14:21), dmsm2026_clone2.sql.gz 1,55 MB (14:23). Το υπόλοιπο wp-content περιέχει το wpo-cache, όπως στα backup του edge και του clone1. Cache: cache_clone2.zip, 279 KB (14:29) . Βάση: phpMyAdmin, Export, Custom, SQL, gzip, Add DROP TABLE [ενεργό]. Τα zip του server [σβήστηκαν].
+- Backup clone2 πριν από οποιαδήποτε δοκιμή (τοπικά, εκτός repo, φάκελος clone2_backup_2026-12-24). Ώρες αρχείων στον υπολογιστή: clone2_wpcontent_other.zip 7,78 MB (14:14, το File Manager το ονόμασε προσωρινά backuply.zip), themes_clone2.zip 52,2 MB (14:16), plugins_clone2.zip 135 MB (14:18), uploads_clone2.zip 88,3 MB (14:19), clone2_root.zip 58,9 KB (14:21), dmsm2026_clone2.sql.gz 1,55 MB (14:23). Το υπόλοιπο wp-content περιέχει το wpo-cache, όπως στα backup του edge και του clone1. Cache: cache_clone2.zip, 279 KB (14:29) . Βάση: phpMyAdmin, Export, Custom, SQL, gzip, Add DROP TABLE: ναι (27/12/2026: 127 DROP TABLE IF EXISTS στο .sql.gz). Τα zip του server σβήστηκαν (27/12/2026: κανένα zip των backups στον φάκελο του clone2).
 - Το zip των plugins του clone2 έχει το ίδιο μέγεθος με του clone1 (135 MB), έναντι περίπου 127 MB στο backup του edge της 19/12. Η διαφορά δεν είναι ειδική του clone1. Αιτία: άγνωστη.
 - Πρόβλημα στο clone1: η αρχική δεν φορτώνει τα στυλ (σε ιδιωτικό παράθυρο), ενώ το edge και το clone2 φαίνονται σωστά. Το F12 δείχνει πολλά 404 σε αρχεία /wp-content/cache/wpo-minify/… (συμπιεσμένα CSS και JS του WP-Optimize). Δεν είναι 403, άρα δεν φταίει ο Imunify. Αιτία: άγνωστη. Το clone1 θα ξαναγίνει από το edge και το backup της 20/12 δεν ισχύει πια.
 - Εκκρεμεί: νέο clone1 με έλεγχο εμφάνισης και backup, σύγκριση σάρωσης Semrush edge και clone, και αν το Semrush δεν μπλοκάρεται από το plugin ασφαλείας.
@@ -121,7 +121,7 @@ docs/verification/.
 - Toggle llms.txt του Yoast στο clone1: ανενεργό. Δεν το ενεργοποίησα. Καμία ενημέρωση plugins.
 - Ευρετηρίαση clone1: μετά την κλωνοποίηση ήταν «index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1», όπως στο edge. Ενεργοποίησα εγώ την αποθάρρυνση (Ρυθμίσεις → Ανάγνωση), τώρα «noindex, nofollow», όπως στο clone2.
 - Βάση clone1 στο phpMyAdmin (Sum): 127 πίνακες, 45.648 γραμμές, 30,0 MiB. Edge 127 πίνακες, 45.486 γραμμές, 25,3 MiB. Clone2 127 πίνακες, 45.503 γραμμές, 28,4 MiB.
-- Backup clone1 (τοπικά, εκτός repo, φάκελος clone1_backup_2026-12-24). Ώρες αρχείων στον υπολογιστή: clone1_wpcontent_other.zip 7,83 MB (22:19), themes_clone1.zip 52,2 MB (22:19), plugins_clone1.zip 135 MB (22:21), uploads_clone1.zip 88,3 MB (22:21), clone1_root.zip 58,9 KB (22:22), cache_clone1.zip 300 KB (22:40), dmsm2026_clone1.sql.gz 1,48 MB (22:38). Το πρώτο backup έγινε πριν την αποθάρρυνση ευρετηρίασης, γι' αυτό η βάση (πρώτη εκδοχή 1,31 MB) και το cache (πρώτη εκδοχή 276 KB) ξαναγράφτηκαν μετά. Βάση: phpMyAdmin, Export, Custom, SQL, gzip, Add DROP TABLE [ενεργό]. Τα zip του server [σβήστηκαν]. Το backup της 20/12 μετονομάστηκε σε clone1_backup_2026-12-20_obsolete
+- Backup clone1 (τοπικά, εκτός repo, φάκελος clone1_backup_2026-12-24). Ώρες αρχείων στον υπολογιστή: clone1_wpcontent_other.zip 7,83 MB (22:19), themes_clone1.zip 52,2 MB (22:19), plugins_clone1.zip 135 MB (22:21), uploads_clone1.zip 88,3 MB (22:21), clone1_root.zip 58,9 KB (22:22), cache_clone1.zip 300 KB (22:40), dmsm2026_clone1.sql.gz 1,48 MB (22:38). Το πρώτο backup έγινε πριν την αποθάρρυνση ευρετηρίασης, γι' αυτό η βάση (πρώτη εκδοχή 1,31 MB) και το cache (πρώτη εκδοχή 276 KB) ξαναγράφτηκαν μετά. Βάση: phpMyAdmin, Export, Custom, SQL, gzip, Add DROP TABLE: ναι (27/12/2026: 127 DROP TABLE IF EXISTS στο .sql.gz). Τα zip του server σβήστηκαν (27/12/2026: κανένα zip των backups στον φάκελο του clone1). Το backup της 20/12 μετονομάστηκε σε clone1_backup_2026-12-20_obsolete
 - Αλλαγή στο πρωτόκολλο που προτείνω: πριν από κάθε μετρημένη σειρά, έλεγχος ότι η αρχική φαίνεται σωστά σε ιδιωτικό παράθυρο και ότι το F12 δεν δείχνει 404 σε wpo-minify.
 - Εκκρεμεί: σύγκριση σάρωσης Semrush edge και κλώνων (noindex, plugin ασφαλείας του παρόχου), έλεγχος των αυτόματων ενημερώσεων plugins στο edge (δεν έγινε), practice.
 
@@ -130,12 +130,12 @@ docs/verification/.
 - Settings → Reading: ξετσεκαρίστηκε το «Discourage search engines» σε clone1 και clone2.
   Purge μόνο του page cache (WP-Optimize), τίποτα στο Minify. Επίσκεψη αρχικής.
 - Έλεγχος: blog_public = 1 στις βάσεις dmsm2026_clone1 και dmsm2026_clone2
-  (SELECT στο phpMyAdmin). Ctrl+U και F12: [clone1: ΟΚ / clone2: OK].
+  (SELECT στο phpMyAdmin). Ctrl+U και F12: clone1 ΟΚ, clone2 ΟΚ (27/12/2026: index, follow, κανένα 404 σε αρχεία wpo-minify).
 - Νέα backups (ώρα, μέγεθος):
   clone1: wpcontent_other 8,03 MB (12:30), cache 283 KB (12:30), sql.gz 1,38 MB (12:31)
   clone2: wpcontent_other 8,03 MB (12:47), cache 310 KB (12:47), sql.gz 1,80 MB (12:48)
 - Ξανακάνει: μόνο αυτά τα τρία. Τα παλιά πήγαν στο _old_noindex και σβήστηκαν.
-  Τα zip του server σβήστηκαν με Skip the trash [ΝΑΙ]. Add DROP TABLE: [ΝΑΙ].
+  Τα zip του server σβήστηκαν με Skip the trash: ΝΑΙ. Έλεγχος 27/12/2026: στα clone1 και clone2 δεν υπάρχει κανένα zip των backups. Το μόνο .zip είναι το wp-content/themes/Divi_5.zip (αρχείο του θέματος, το άφησα). Add DROP TABLE: ΝΑΙ (127 DROP TABLE IF EXISTS σε καθένα από τα dmsm2026_clone1.sql.gz και dmsm2026_clone2.sql.gz του 24/12, όσοι και οι πίνακες).
 - Παρατήρηση: το μέγεθος της βάσης του clone2 αυξήθηκε 16%, του clone1 μειώθηκε 7%. Αιτία άγνωστη.
 - Το «Filter rows» του phpMyAdmin φιλτράρει μόνο τις 25 γραμμές της σελίδας. Για αναζήτηση χρησιμοποίησα SQL ή Search.
 
@@ -180,8 +180,9 @@ docs/verification/.
   edge:   F01 0/19, F02 0/38, F03 0/1, F04 0/1.
   Ο κλώνος έχει την ίδια αρχική κατάσταση με το edge. Το Semrush έγραψε 31 για την F02, άρα το
   check του timer (38/39) δεν αναπαράγει το κριτήριο του Semrush. Αιτία άγνωστη.
-- Audit id των URLs της F01 στο timer: [semrush_2026-12-07 ή 2026-10-04]. Το A3 παραμένει με
-  βάση το 4/10.
+- Audit id των URLs της F01 στο timer: semrush_2026-12-07. Είναι το πιο πρόσφατο audit πριν
+  την κλωνοποίηση (20/12) και τα URLs του ελέγχθηκαν με το checks.py στις 27/12 (0/19 στο clone1 και στο
+  edge). Το A3 παραμένει με βάση το 4/10 (απόφαση 7).
 
 
 ## Βιβλιογραφία (19 Αυγ – 26 Οκτ 2026)
