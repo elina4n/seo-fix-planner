@@ -1,6 +1,7 @@
 # Η σοβαρότητα κάθε προβλήματος όπως τη δείχνει το Semrush (error, warning, notice).
 # Τα ονόματα είναι ακριβώς όπως στο export.
 # Ελέγχθηκε στο Semrush > Site Audit > Issues στις 9/11/2026.
+# Τα "Nofollow attributes in internal links" (warning) και "Links with no anchor text" (notice) προστέθηκαν στις 27/12/2026 από Site Audit > Issues, audit 7/12.
 
 "4xx errors": error
 "Broken internal links": error
@@ -12,3 +13,5 @@
 "Uncached JavaScript and CSS files": warning
 "No HSTS support": notice
 "Llms.txt not found": notice
+"Nofollow attributes in internal links": warning
+"Links with no anchor text": notice
