@@ -139,6 +139,51 @@ docs/verification/.
 - Παρατήρηση: το μέγεθος της βάσης του clone2 αυξήθηκε 16%, του clone1 μειώθηκε 7%. Αιτία άγνωστη.
 - Το «Filter rows» του phpMyAdmin φιλτράρει μόνο τις 25 γραμμές της σελίδας. Για αναζήτηση χρησιμοποίησα SQL ή Search.
 
+- Semrush: το project του edge έχει φτάσει το μηνιαίο όριο σελίδων («You've reached your
+  monthly limit for crawled pages», 22/100). Δεν γίνεται crawl μέχρι το reset (το ότι είναι
+  την 1/1/2027 είναι υπόθεση, δεν το έχω επιβεβαιώσει).
+- Άλλαξα τις ρυθμίσεις του audit χωρίς να τρέξω crawl: scope clone1.edge.dmsm2026.neuroverse.gr,
+  subdomains included: yes, schedule: Once (πριν ήταν εβδομαδιαίο, Δευτέρα), ώστε να μην
+  ξεκινήσει αυτόματο crawl. Το όριο σελίδων δεν κατεβαίνει κάτω από 100. Εκκρεμεί: να
+  ξαναδώ scope και schedule πριν από το επόμενο crawl.
+- Έλεγχος http → https στο clone1: `curl -sI http://clone1.edge...` δίνει 200. Το http δεν
+  ανακατευθύνεται. Το https που είδα στον browser ήταν αναβάθμιση του Chrome. Αφορά τη
+  συνθήκη της F03. Το cPanel Force HTTPS Redirect είναι Off.
+- Διερευνητικός υπολογισμός (εκτός repo, δεν έγινε commit): σταθμισμένο άθροισμα των 24 σειρών
+  F01–F04 με τα minutes του καταλόγου (υποθέσεις) και βάρη 3/2/1, και με 1/1/1, 9/3/1, 3/2/0.
+  Ενδεικτικά: η F01 πρώτη σε όλα τα σχήματα, η F04 πριν από την F02, η F02 και η F03 ισοβαθμούν
+  στο 3/2/1. Ο υπολογισμός ανά σελίδα και όχι ανά είδος προβλήματος δίνει άλλο αποτέλεσμα.
+  Δεν έχω αποφασίσει ακόμα τη μονάδα.
+- Συζήτηση του σχεδίου practice (όχι απόφαση): ατομικά runs ανά διόρθωση σε γύρους και
+  ζευγάρια διορθώσεων. Εκκρεμούν οι αποφάσεις για αριθμό γύρων, επαναλήψεις και ζευγάρια.
+
+## 27/12/2026
+
+- Export του audit της 7/12 από το Semrush (ήταν ακόμα το τρέχον audit, χωρίς νέο crawl).
+  Το Semrush ονόμασε το αρχείο clone1.edge.dmsm2026.neuroverse.gr_mega_export_20261227.xlsx
+  (domain του scope που είχα βάλει και ημερομηνία εξαγωγής).
+- Πρώτο ingest με αυτό το όνομα: αποθηκεύτηκε ως semrush_2026-12-27 (λάθος, το ingest παίρνει
+  την ημερομηνία από το όνομα). Αναιρέθηκε: DELETE των γραμμών από το audit.db και διαγραφή
+  του semrush_2026-12-27_issues.csv. Μετονομασία σε
+  edge.dmsm2026.neuroverse.gr_mega_export_20261207.xlsx και νέο ingest: audit
+  semrush_2026-12-07, 30 γραμμές (το semrush_2026-10-04 έχει 28).
+- Audit 7/12 στο ingest: 12 είδη προβλημάτων, 77 εμφανίσεις, 21 σελίδες. 4xx: 19 σελίδες.
+  Broken internal links: 18 εμφανίσεις (1 σελίδα). Hreflang: 1. Uncached JS/CSS: 31 εμφανίσεις
+  (1 σελίδα). No HSTS: 1 σελίδα. Missing meta description, Low word count, Low text to HTML,
+  Sitemap not found, Llms.txt not found: 1 σελίδα το καθένα.
+- Δύο είδη χωρίς σοβαρότητα στο severity_semrush.yaml: «Links with no anchor text»,
+  «Nofollow attributes in internal links» (βγήκαν unknown). Εκκρεμεί: σοβαρότητα όπως τη δείχνει
+  το Semrush. Το «Broken internal JavaScript and CSS files» (16 στις 9/11) δεν υπάρχει στο
+  export της 7/12.
+- `python src/checks.py --audit-id semrush_2026-12-07`:
+  clone1: F01 0/19, F02 0/39, F03 0/1, F04 0/1.
+  edge:   F01 0/19, F02 0/38, F03 0/1, F04 0/1.
+  Ο κλώνος έχει την ίδια αρχική κατάσταση με το edge. Το Semrush έγραψε 31 για την F02, άρα το
+  check του timer (38/39) δεν αναπαράγει το κριτήριο του Semrush. Αιτία άγνωστη.
+- Audit id των URLs της F01 στο timer: [semrush_2026-12-07 ή 2026-10-04]. Το A3 παραμένει με
+  βάση το 4/10.
+
+
 ## Βιβλιογραφία (19 Αυγ – 26 Οκτ 2026)
 - Αναζήτηση μόνο στο Scopus, φίλτρα: Article/Conference Paper, Computer Science, English, 2014–2026 (το 2014 ως αρχή για να καλύπτεται η σύγχρονη βιβλιογραφία του web performance και των εργαλείων audit). Το Google Scholar και η grey literature (τεκμηρίωση Google, web.dev) μπαίνουν χωριστά, στο φύλλο Other_sources, και δεν προσμετρούνται στα νούμερα του Scopus.
 - Έξι νήματα: A (τεχνικοί παράγοντες SEO και ranking, ενημερωτικό), B (υπάρχοντα εργαλεία audit), C1 (προτεραιοποίηση διορθώσεων SEO), C2 (προτεραιοποίηση με εξαρτήσεις σε άλλους τομείς, δοκιμαστικό ώσπου να το επιβεβαιώσει ο επιβλέπων), D1 (πριν/μετά διορθώσεις σε επίπεδο site), D2 (σειρά και αλληλεπίδραση διορθώσεων).
