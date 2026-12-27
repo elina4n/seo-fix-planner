@@ -184,6 +184,9 @@ docs/verification/.
   την κλωνοποίηση (20/12) και τα URLs του ελέγχθηκαν με το checks.py στις 27/12 (0/19 στο clone1 και στο
   edge). Το A3 παραμένει με βάση το 4/10 (απόφαση 7).
   Πρόσθεσα στο catalog/severity_semrush.yaml τα δύο είδη του audit 7/12 που είχαν άγνωστη σοβαρότητα, με βάση το Semrush > Site Audit > Issues: «Nofollow attributes in internal links» (warning) και «Links with no anchor text» (notice). Τα πλήθη στο Semrush (Errors 3, Warnings 6, Notices 3) ταιριάζουν με το yaml. Re-ingest του 7/12: 12 είδη, 77 εμφανίσεις, 21 σελίδες, κανένα «unknown» σε κανένα audit. Το «Broken internal JavaScript and CSS files» δεν προστέθηκε στο yaml, γιατί δεν εμφανίζεται στο 7/12.
+  Εφάρμοσα το patch του timer (commit 5daff5b: single/pair runs, αρχείο states.csv, practice_schedule.py, analyze_practice.py). Δοκιμή 5 λεπτών στο clone1 χωρίς καμία αλλαγή στο site, με audit 7/12 και σειρά «model» (δοκιμαστικό, τα αρχεία διαγράφηκαν): και οι τέσσερις διορθώσεις έμειναν «ανοιχτές» σε όλο το διάστημα (F01 0/19, F02 0/39, F03 0/1, F04 0/1), όπως και στον έλεγχο με το checks.py το πρωί. Κανένα σφάλμα σύνδεσης ή 403/429. Στο run_info καταγράφηκε code=5daff5b και uncommitted_changes=no.
+Ο γύρος ελέγχου του timer βγήκε ~27″ (11 γύροι, εύρος 25,5–30,8″), όχι 15″, επειδή ο έλεγχος της F02 κάνει 39 αιτήματα ανά γύρο. Η καθυστέρηση ανίχνευσης είναι άρα 0–27″ (μέσος όρος ~14″).
+Δεν δοκιμάστηκε σε πραγματικό τρέξιμο η στιγμή «λύθηκε» (all_solved, side_effect_solved, broken_again). Θα επαληθευτεί στο πρώτο run.
 
 
 ## Βιβλιογραφία (19 Αυγ – 26 Οκτ 2026)
