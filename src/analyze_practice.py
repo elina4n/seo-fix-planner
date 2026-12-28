@@ -8,6 +8,7 @@
   1. χρόνος κάθε διόρθωσης μόνης της (σειρά single), ανά γύρο
   2. παρενέργειες: ποιες άλλες διορθώσεις λύθηκαν χωρίς να τις δουλέψεις (επικάλυψη)
   3. ζευγάρια (σειρά pair): ο χρόνος της δεύτερης διόρθωσης σε σχέση με τον χρόνο της μόνης της
+     στον γύρο --baseline (προεπιλογή r3), και αν η σειρά λύσης ταιριάζει με την ετικέτα
   4. διορθώσεις που χάλασαν ξανά
 
 Προσοχή στην ερμηνεία: ο χρόνος της δεύτερης διόρθωσης σε ζευγάρι μπορεί να είναι
@@ -16,6 +17,7 @@
 """
 import argparse
 import csv
+import re
 import statistics
 from collections import defaultdict
 from pathlib import Path
@@ -57,6 +59,8 @@ def table(header, rows):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", default=str(ROOT / "data" / "timings"))
+    ap.add_argument("--baseline", default="r3",
+                    help="ετικέτα του γύρου ατομικών runs για τη σύγκριση των ζευγών")
     args = ap.parse_args()
     sessions = load_sessions(args.dir)
     if not sessions:
@@ -101,25 +105,37 @@ def main():
     print(table(["Δουλεύτηκε", "Λύθηκε επίσης", "Runs"], rows) if rows
           else "Καμία παρενέργεια στα single runs.")
 
-    print("\n## 3. Ζευγάρια: δεύτερη διόρθωση σε σχέση με τη μόνη της\n")
+    print(f"\n## 3. Ζευγάρια: δεύτερη διόρθωση σε σχέση με τη μόνη της (βάση: γύρος {args.baseline})\n")
+    base = {}
+    for fix, items in per_fix.items():
+        vals = [s for lbl, s in items if s is not None and lbl.lower() == args.baseline.lower()]
+        if vals:
+            base[fix] = statistics.median(vals)
     rows = []
     for sid, srows in sorted(pairs.items()):
+        label = srows[0]["label"] or sid[:24]
         solved = sorted((r for r in srows if r["solved_rank"] != "" and r["role"] == "target"),
                         key=lambda r: int(r["solved_rank"]))
         if len(solved) < 2:
-            rows.append((sid[:24], "δεν λύθηκαν και οι δύο", "", "", ""))
+            rows.append((label, "δεν λύθηκαν και οι δύο", "", "", "", ""))
             continue
         first, second = solved[0], solved[1]
-        alone = [s for _, s in per_fix.get(second["fix"], []) if s is not None]
+        m = re.match(r"p\d+_(F\d+)-(F\d+)$", srows[0]["label"] or "", re.I)
+        if m:
+            actual = (short(first["fix"]).upper(), short(second["fix"]).upper())
+            order_ok = "ΟΚ" if actual == (m.group(1).upper(), m.group(2).upper()) else "ΛΑΘΟΣ ΣΕΙΡΑ"
+        else:
+            order_ok = "-"
         gap = num(second["net_duration_s"])
-        alone_med = statistics.median(alone) if alone else None
-        delta = "" if alone_med is None or gap is None else f"{(gap - alone_med):+.0f} s"
-        rows.append((first["label"] or sid[:24],
-                     f"{short(first['fix'])} → {short(second['fix'])}",
+        alone = base.get(second["fix"])
+        delta = "" if alone is None or gap is None else f"{(gap - alone):+.0f} s"
+        rows.append((label, f"{short(first['fix'])} → {short(second['fix'])}", order_ok,
                      mmss(gap) if gap is not None else "",
-                     mmss(alone_med) if alone_med is not None else "-", delta))
-    print(table(["Run", "Σειρά λύσης", "Χρόνος 2ης μετά την 1η", "2η μόνη της (διάμεσος)",
-                 "Διαφορά"], rows) if rows else "Δεν υπάρχουν pair runs.")
+                     mmss(alone) if alone is not None else "-", delta))
+    print(table(["Run", "Σειρά λύσης", "Σειρά ετικέτας", "Χρόνος 2ης μετά την 1η",
+                 f"2η μόνη της ({args.baseline})", "Διαφορά"], rows) if rows
+          else "Δεν υπάρχουν pair runs.")
+    print("\nΠροσοχή: ο χρόνος πέφτει με την εμπειρία. Η διαφορά αναφέρεται περιγραφικά (decisions.md, 19).")
 
     print("\n## 4. Διορθώσεις που χάλασαν ξανά\n")
     rows = []
