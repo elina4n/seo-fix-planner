@@ -256,3 +256,12 @@ docs/verification/.
 - Ζεύγη: `python src/practice_schedule.py --seed 7 --pairs` (2 επαναλήψεις, 24 runs).
 - Σειρά: πρώτα τα ατομικά, μετά τα ζεύγη.
 - Παρατήρηση: οι γύροι r2 και r3 των ατομικών βγήκαν ίδιοι (F01, F03, F04, F02). Είναι τυχαίο αποτέλεσμα του seed και δεν αλλάζει.
+
+## Δοκιμή οδού της F02 στο clone1 (28/12/2026)
+- Περίπου 19:06–19:14, μόνο στο clone1, χωρίς χρονόμετρο.
+- Πριν: `curl -sI` στο smartslider.min.css έδωσε `Server: nginx`, χωρίς Cache-Control.
+- Πρόσθεσα στο .htaccess του clone1 κανόνα Cache-Control (public, max-age=604800) για css και js.
+- Μετά: το ίδιο αρχείο έδωσε `Cache-Control: public, max-age=604800`. Ο κανόνας φτάνει.
+- Αναίρεση: έσβησα τις 5 γραμμές. .htaccess 281 bytes, curl χωρίς Cache-Control.
+- `python src/checks.py --site https://clone1.edge.dmsm2026.neuroverse.gr`: F01 0/19, F02 0/39, F03 0/1, F04 0/1.
+- Δεν δοκιμάστηκαν ξεχωριστά τα JS και τα αρχεία wpo-minify.
