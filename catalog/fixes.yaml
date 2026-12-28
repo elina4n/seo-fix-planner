@@ -42,8 +42,8 @@ fixes:
 
   - id: F02_browser_caching
     name: Browser caching για JS και CSS
-    where: caching_plugin
-    how: Από το caching plugin, ή με Cache-Control / Expires στο .htaccess.
+    where: htaccess
+    how: Κανόνας Cache-Control για css και js στο .htaccess (decisions.md, 21).
     resolves:
       - "Uncached JavaScript and CSS files"
     minutes: 20
