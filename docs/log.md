@@ -278,3 +278,4 @@ docs/verification/.
 - Toggle llms.txt του Yoast (Settings > Site features): απενεργοποιημένο. Δεν ενεργοποιείται στις δοκιμές.
 - Αυτόματες ενημερώσεις plugins: κλειστές.
 - Seed = 7.
+- Αρχική κατάσταση παραθύρων πριν από κάθε run: μία καρτέλα με cPanel File Manager στον φάκελο του κλώνου (κρυφά αρχεία ορατά, κανένα αρχείο ανοιχτό), Notepad με τα snippets, χρονόμετρο συμπληρωμένο χωρίς Start. Το clone1 δεν ανοίγει στον browser.
