@@ -273,3 +273,8 @@ docs/verification/.
 - Μετά: το header εμφανίστηκε με max-age=300.
 - Αναίρεση: έσβησα τις 3 γραμμές. .htaccess 281 bytes, curl χωρίς header.
 - `python src/checks.py --site https://clone1.edge.dmsm2026.neuroverse.gr`: F01 0/19, F02 0/39, F03 0/1, F04 0/1.
+
+## Πριν από τη σειρά practice (29/12/2026)
+- Toggle llms.txt του Yoast (Settings > Site features): απενεργοποιημένο. Δεν ενεργοποιείται στις δοκιμές.
+- Αυτόματες ενημερώσεις plugins: κλειστές.
+- Seed = 7.
