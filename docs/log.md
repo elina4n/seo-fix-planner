@@ -265,3 +265,11 @@ docs/verification/.
 - Αναίρεση: έσβησα τις 5 γραμμές. .htaccess 281 bytes, curl χωρίς Cache-Control.
 - `python src/checks.py --site https://clone1.edge.dmsm2026.neuroverse.gr`: F01 0/19, F02 0/39, F03 0/1, F04 0/1.
 - Δεν δοκιμάστηκαν ξεχωριστά τα JS και τα αρχεία wpo-minify.
+
+## Δοκιμή οδού της F03 στο clone1 (29/12/2026)
+- Μόνο στο clone1, χωρίς χρονόμετρο, χωρίς άνοιγμα του clone1 στον browser.
+- Πριν: `curl -sI https://clone1.edge.dmsm2026.neuroverse.gr/` χωρίς Strict-Transport-Security (`Server: nginx`).
+- Πρόσθεσα στο .htaccess: `Header set Strict-Transport-Security "max-age=300"` (mod_headers).
+- Μετά: το header εμφανίστηκε με max-age=300.
+- Αναίρεση: έσβησα τις 3 γραμμές. .htaccess 281 bytes, curl χωρίς header.
+- `python src/checks.py --site https://clone1.edge.dmsm2026.neuroverse.gr`: F01 0/19, F02 0/39, F03 0/1, F04 0/1.

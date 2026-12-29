@@ -60,8 +60,8 @@ fixes:
 
   - id: F03_hsts
     name: Header HSTS
-    where: server
-    how: Strict-Transport-Security στο .htaccess ή από security plugin.
+    where: htaccess
+    how: Header Strict-Transport-Security με max-age=300 στο .htaccess (decisions.md, 22).
     resolves:
       - "No HSTS support"
     minutes: 10
