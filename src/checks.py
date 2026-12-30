@@ -109,11 +109,13 @@ def check_status(site, spec, audit_paths):
     if spec.get("paths_from_issue"):
         paths += audit_paths.get(spec["paths_from_issue"], [])
     paths = list(dict.fromkeys(paths))  # χωρίς διπλά
+    # διαδρομές που ζητούνται χωρίς την παράμετρο _sfp (decisions.md, 25)
+    no_bust = set(spec.get("no_bust_paths", []))
     if not paths:
         return 0, 0, "δεν υπάρχουν URLs για έλεγχο"
     bad = []
     for p in paths:
-        r = fetch(build_url(site, p, bust_cache=True), read_body=False)
+        r = fetch(build_url(site, p, bust_cache=p not in no_bust), read_body=False)
         if r.status != expect:
             bad.append(f"{p} ({r.status or r.error})")
     detail = "όλα " + str(expect) if not bad else "όχι ακόμα: " + ", ".join(bad[:3])

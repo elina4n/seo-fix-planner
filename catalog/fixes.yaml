@@ -34,6 +34,7 @@ fixes:
       expect: 200
       paths_from_issue: "4xx errors"
       paths: ["/σχετικα/", "/en/home/"]
+      no_bust_paths: ["/sitemap.xml"]  # με την παράμετρο _sfp δίνει 404 (decisions.md, 25)
     source: "TODO"
     notes: >
       Οι εσωτερικές σελίδες βγάζουν 404 από τον Apache, δηλαδή δεν φτάνουν στο WordPress.
