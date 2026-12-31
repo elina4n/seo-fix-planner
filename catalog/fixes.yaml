@@ -85,7 +85,7 @@ fixes:
     resolves:
       - "Missing meta description"
     minutes: 5
-    depends_on: []
+    depends_on: [F01_routing]  # παρατηρήθηκε σε ένα run (31/12/2026), decisions.md, 30
     reaudit: false
     confidence: hypothesis
     in_scope: true
