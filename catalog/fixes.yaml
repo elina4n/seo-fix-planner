@@ -81,7 +81,7 @@ fixes:
   - id: F04_home_meta_description
     name: Meta description στην αρχική
     where: seo_plugin
-    how: Από το πεδίο του Yoast SEO για την αρχική σελίδα.
+    how: Πεδίο «Περιγραφή Meta» του Yoast στον editor της σελίδας της αρχικής, και αποθήκευση της σελίδας (decisions.md, 29).
     resolves:
       - "Missing meta description"
     minutes: 5
