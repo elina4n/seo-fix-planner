@@ -57,6 +57,7 @@ fixes:
       page: /
       header: Cache-Control
       same_host_only: true
+      bust_assets: true  # ο nginx κρατά παλιά αντίγραφα των αρχείων (decisions.md, 28)
     source: "TODO"
 
   - id: F03_hsts

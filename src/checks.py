@@ -53,6 +53,11 @@ def build_url(site, path, bust_cache=False):
     return url
 
 
+def add_bust(url):
+    """Προσθέτει την παράμετρο _sfp σε μια πλήρη διεύθυνση (decisions.md, 28)."""
+    return url + ("&" if "?" in url else "?") + f"_sfp={int(time.time())}"
+
+
 def fetch(url, read_body=True):
     req = urllib.request.Request(url, headers={
         "User-Agent": USER_AGENT,
@@ -152,8 +157,9 @@ def check_assets_header(site, spec, audit_paths):
     if not assets:
         return 0, 0, "δεν βρέθηκαν CSS/JS"
     missing = []
+    bust_assets = spec.get("bust_assets", False)
     for url in assets:
-        r = fetch(url, read_body=False)
+        r = fetch(add_bust(url) if bust_assets else url, read_body=False)
         if header not in r.headers:
             missing.append(urlsplit(url).path.rsplit("/", 1)[-1])
     detail = "όλα έχουν " + spec["header"] if not missing else \
